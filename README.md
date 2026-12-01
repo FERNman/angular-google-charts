@@ -4,15 +4,13 @@
 
 > A wrapper for the [Google Charts library](https://developers.google.com/chart/) written in Angular.
 
-## 🎉 **NEW: Standalone Components Support!**
-
-**Angular Google Charts now supports Angular's modern standalone components architecture!** ✨
+## Highlights
 
 - ✅ **Angular 16-20 Compatible**: Full support for Angular versions 16 through 20
-- 🚀 **Standalone-First**: Modern development approach with better tree-shaking
+- 🚀 **Standalone-First**: Small Bundle size with proper tree-shaking support
 - 💛 **Composable**: Write complicated dashboards using all the features provided by `google.charts`
 
-### 🔍 Package Version Compatibility
+### Package Version Compatibility
 
 | Angular Version    | Library Version | Maintenance       | Standalone Components |
 | ------------------ | --------------- | ----------------- | --------------------- |
@@ -21,7 +19,7 @@
 
 ---
 
-## 🚀 Quick Start (Standalone Components)
+## Quick Start (Standalone Components) 🚀
 
 ### Installation
 
@@ -102,7 +100,7 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
-## 📊 Available Standalone Components
+## Available Standalone Components
 
 All components are available as standalone versions:
 
@@ -143,7 +141,7 @@ import { Dashboard, ControlWrapper, GoogleChart } from 'angular-google-charts';
 })
 ```
 
-## 📈 Chart Types & Properties
+## Chart Types & Properties
 
 ### Supported Chart Types
 
@@ -202,7 +200,7 @@ myOptions = {
 };
 ```
 
-## 🎛️ Events
+## Events
 
 All chart events are supported:
 
@@ -230,7 +228,7 @@ export class MyComponent {
 }
 ```
 
-## 🎮 Interactive Dashboards
+## Interactive Dashboards
 
 Create powerful dashboards with multiple charts and controls:
 
@@ -263,7 +261,7 @@ export class SalesDashboard {
 }
 ```
 
-## 📝 Chart Editor
+## Chart Editor
 
 Enable users to customize charts with the built-in editor:
 
@@ -297,7 +295,7 @@ export class EditableChart {
 }
 ```
 
-## 🔧 Advanced Usage
+## Advanced Usage
 
 ### Using ScriptLoaderService
 
@@ -369,7 +367,7 @@ export class SalesChart {
 }
 ```
 
-## ⚡ Performance Optimization
+## Performance Optimization
 
 ### Preloading Scripts
 
@@ -391,12 +389,12 @@ async loadChart() {
 }
 ```
 
-## 🔄 Migration from NgModules
+## Migration from NgModules
 
 Still using NgModules? No problem! Your existing code continues to work:
 
 ```typescript
-// ✅ This still works!
+// This still works!
 @NgModule({
   imports: [GoogleChartsModule.forRoot()]
 })
@@ -436,7 +434,7 @@ To migrate to standalone components:
    })
    ```
 
-## 🔧 Configuration Options
+## Configuration Options
 
 ### Global Configuration
 
@@ -478,7 +476,7 @@ bootstrapApplication(AppComponent, {
 
 ---
 
-## 📚 Traditional NgModule Usage
+## Traditional NgModule Usage
 
 > **Note:** While NgModule usage is still supported, we recommend using standalone components for new projects.
 
@@ -576,18 +574,18 @@ export class AppModule {}
 
 ---
 
-## 📄 License
+## License
 
 This project is provided under the [MIT license](https://github.com/FERNman/angular-google-charts/blob/master/LICENSE.md).
 
-## 🤝 Contributing
+## Contributing 🤝 
 
 We welcome contributions!
 
-## 📞 Support
+## Support
 
-- 📖 [Documentation](https://developers.google.com/chart/)
-- 🐛 [Issues](https://github.com/FERNman/angular-google-charts/issues)
+- [Documentation](https://developers.google.com/chart/)
+- [Issues](https://github.com/FERNman/angular-google-charts/issues)
 
 ---
 

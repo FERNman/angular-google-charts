@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [16.1.1](https://github.com/FERNman/angular-google-charts/compare/v16.1.0...v16.1.1) (2026-12-01)
+
+### Bug Fixes
+
+- **deps:** resolve npm audit vulnerabilities ([#382](https://github.com/FERNman/angular-google-charts/issues/382)) ([e7e3317](https://github.com/FERNman/angular-google-charts/commit/e7e3317))
+
 ## [16.1.0](https://github.com/FERNman/angular-google-charts/compare/v16.0.2...v16.1.0) (2025-06-09)
 
 ### Features

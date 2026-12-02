@@ -225,7 +225,6 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
       let shouldRedraw = false;
       if (changes['data'] || changes['columns'] || changes['formatters']) {
         this.dataTable = createDataTable(this.data, this.columns, this.formatters);
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         this.wrapper?.setDataTable(this.dataTable!);
         shouldRedraw = true;
       }
@@ -351,7 +350,6 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
       });
       this.eventListeners.forEach(x => (x.handle = this.registerChartEvent(this.chart, x.eventName, x.callback)));
 
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       this.ready.emit({ chart: this.chart! });
     });
 

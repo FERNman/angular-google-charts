@@ -38,24 +38,21 @@
   },
   "devDependencies": {
     "@angular-eslint/builder": "21.4.0",
-    "@angular-eslint/eslint-plugin": "21.4.0",
-    "@angular-eslint/eslint-plugin-template": "21.4.0",
     "@angular-eslint/schematics": "21.4.0",
-    "@angular-eslint/template-parser": "21.4.0",
     "@angular/animations": "^21.2.26",
     "@angular/build": "^21.2.31",
     "@angular/cli": "^21.2.31",
     "@angular/compiler-cli": "^21.2.26",
     "@angular/language-service": "^21.2.26",
+    "@eslint/js": "^9.39.5",
     "@testing-library/angular": "^16.0.0",
     "@testing-library/jasmine-dom": "^1.3.3",
     "@types/google.visualization": "0.0.75",
     "@types/jasmine": "^5.1.4",
     "@types/node": "^16.18.106",
     "@types/testing-library__jasmine-dom": "^1.3.4",
-    "@typescript-eslint/eslint-plugin": "^7.2.0",
-    "@typescript-eslint/parser": "^7.2.0",
-    "eslint": "^8.57.0",
+    "angular-eslint": "^21.4.0",
+    "eslint": "^9.39.5",
     "husky": "^9.1.5",
     "jasmine-core": "^5.1.2",
     "karma": "^6.4.3",
@@ -67,6 +64,7 @@
     "ng-packagr": "^21.2.7",
     "prettier": "^3.3.3",
     "standard-version": "^9.5.0",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0"
   }
 }

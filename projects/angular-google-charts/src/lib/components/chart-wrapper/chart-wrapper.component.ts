@@ -151,11 +151,9 @@ export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit, OnDe
   private registerChartEvents() {
     google.visualization.events.removeAllListeners(this.wrapper);
 
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     google.visualization.events.addListener(this.wrapper, 'ready', () => this.ready.emit({ chart: this.chart! }));
     google.visualization.events.addListener(this.wrapper, 'error', (error: ChartErrorEvent) => this.error.emit(error));
     google.visualization.events.addListener(this.wrapper, 'select', () => {
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       const selection = this.chart!.getSelection();
       this.select.emit({ selection });
     });

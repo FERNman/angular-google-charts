@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Column, ControlWrapperComponent, DashboardComponent, GoogleChartComponent, Row } from 'angular-google-charts';
 
 import { createFixture } from './create-fixture';
@@ -19,59 +19,53 @@ async function waitForAdvancedDashboardReady(host: AdvancedDashboardTestHostComp
 @Component({
   imports: [DashboardComponent, ControlWrapperComponent, GoogleChartComponent],
   template: `
-    <dashboard [data]="salesData" [columns]="salesColumns" (ready)="dashboardReadyCount = dashboardReadyCount + 1">
-      <control-wrapper [for]="[salesChart, regionChart]" type="DateRangeFilter" [options]="dateFilterOptions">
+    <dashboard [data]="salesData()" [columns]="salesColumns()" (ready)="dashboardReadyCount = dashboardReadyCount + 1">
+      <control-wrapper [for]="[salesChart, regionChart]" type="DateRangeFilter" [options]="dateFilterOptions()">
       </control-wrapper>
-      <control-wrapper [for]="salesChart" type="CategoryFilter" [options]="categoryFilterOptions"> </control-wrapper>
+      <control-wrapper [for]="salesChart" type="CategoryFilter" [options]="categoryFilterOptions()"> </control-wrapper>
       <google-chart
         #salesChart
         type="LineChart"
-        [view]="salesChartView"
+        [view]="salesChartView()"
         (ready)="salesChartReadyCount = salesChartReadyCount + 1"
       ></google-chart>
       <google-chart
         #regionChart
         type="GeoChart"
-        [view]="regionChartView"
+        [view]="regionChartView()"
         (ready)="regionChartReadyCount = regionChartReadyCount + 1"
       ></google-chart>
     </dashboard>
   `
 })
 class AdvancedDashboardTestHostComponent {
-  @Input()
-  public salesData: Row[] = [
+  public readonly salesData = input<Row[]>([
     [new Date(2024, 0, 1), 'North', 1000],
     [new Date(2024, 0, 2), 'South', 1200],
     [new Date(2024, 0, 3), 'East', 800],
     [new Date(2024, 0, 4), 'West', 1500],
     [new Date(2024, 0, 5), 'North', 1100],
     [new Date(2024, 0, 6), 'South', 1300]
-  ];
+  ]);
 
-  @Input()
-  public salesColumns: Column[] = ['Date', 'Region', 'Sales'];
+  public readonly salesColumns = input<Column[]>(['Date', 'Region', 'Sales']);
 
-  @Input()
-  public dateFilterOptions = {
+  public readonly dateFilterOptions = input({
     filterColumnIndex: 0
-  };
+  });
 
-  @Input()
-  public categoryFilterOptions = {
+  public readonly categoryFilterOptions = input({
     filterColumnIndex: 1,
     ui: { caption: 'Choose a region...' }
-  };
+  });
 
-  @Input()
-  public salesChartView = {
+  public readonly salesChartView = input({
     columns: [0, 2]
-  };
+  });
 
-  @Input()
-  public regionChartView = {
+  public readonly regionChartView = input({
     columns: [1, 2]
-  };
+  });
 
   public dashboardReadyCount = 0;
   public salesChartReadyCount = 0;

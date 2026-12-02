@@ -1,5 +1,6 @@
 import { Component, PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { outputToObservable } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
 
 import { ChartType, GoogleChartComponent, Row, ScriptLoaderService } from 'angular-google-charts';
@@ -17,15 +18,9 @@ describe('GoogleChartComponent', () => {
   it('should render a chart', async () => {
     const fixture = await createFixture(GoogleChartComponent, { type: ChartType.PieChart, columns, data });
 
-    await firstValueFrom(fixture.componentInstance.ready);
+    await firstValueFrom(outputToObservable(fixture.componentInstance.ready));
 
     await expect.element(fixture.nativeElement.querySelector('svg')).toBeVisible();
-  });
-
-  it('should throw error when type is not provided', async () => {
-    await expect(createFixture(GoogleChartComponent, { columns, data })).rejects.toThrowError(
-      '[GoogleChartComponent] Required input "type" is not set. Please set the type of the chart to create.'
-    );
   });
 
   it('should throw error when data is not provided', async () => {
@@ -36,7 +31,7 @@ describe('GoogleChartComponent', () => {
 
   it('should update chart when data changes', async () => {
     const fixture = await createFixture(GoogleChartComponent, { type: ChartType.PieChart, columns, data });
-    await firstValueFrom(fixture.componentInstance.ready);
+    await firstValueFrom(outputToObservable(fixture.componentInstance.ready));
     const initialSvg = fixture.nativeElement.querySelector('svg')?.outerHTML;
     expect(initialSvg).toBeDefined();
 
@@ -53,7 +48,7 @@ describe('GoogleChartComponent', () => {
 
   it('should remove listeners and clear the chart on destroy', async () => {
     const fixture = await createFixture(GoogleChartComponent, { type: ChartType.PieChart, columns, data });
-    await firstValueFrom(fixture.componentInstance.ready);
+    await firstValueFrom(outputToObservable(fixture.componentInstance.ready));
 
     const wrapper = fixture.componentInstance.chartWrapper;
     const chart = wrapper.getChart() as google.visualization.PieChart;

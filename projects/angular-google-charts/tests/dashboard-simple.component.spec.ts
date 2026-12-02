@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Column, ControlWrapperComponent, DashboardComponent, GoogleChartComponent, Row } from 'angular-google-charts';
 
 import { createFixture } from './create-fixture';
@@ -20,28 +20,31 @@ async function waitForSimpleDashboardReady(host: SimpleDashboardTestHostComponen
   imports: [DashboardComponent, ControlWrapperComponent, GoogleChartComponent],
   template: `
     <dashboard
-      [columns]="dashboardColumns"
-      [data]="dashboardData"
+      [columns]="dashboardColumns()"
+      [data]="dashboardData()"
       (ready)="dashboardReadyCount = dashboardReadyCount + 1"
     >
       <control-wrapper [for]="myChart" type="CategoryFilter" [options]="categoryFilterOptions"></control-wrapper>
-      <google-chart #myChart type="ColumnChart" [data]="dashboardData" (ready)="chartReadyCount = chartReadyCount + 1">
+      <google-chart
+        #myChart
+        type="ColumnChart"
+        [data]="dashboardData()"
+        (ready)="chartReadyCount = chartReadyCount + 1"
+      >
       </google-chart>
     </dashboard>
   `
 })
 class SimpleDashboardTestHostComponent {
-  @Input()
-  public dashboardColumns: Column[] = ['Category', 'Value'];
+  public readonly dashboardColumns = input<Column[]>(['Category', 'Value']);
 
-  @Input()
-  public dashboardData: Row[] = [
+  public readonly dashboardData = input<Row[]>([
     ['A', 20],
     ['B', 35],
     ['C', 40],
     ['D', 25],
     ['E', 30]
-  ];
+  ]);
 
   public categoryFilterOptions = {
     filterColumnIndex: 0

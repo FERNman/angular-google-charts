@@ -13,8 +13,8 @@ import { ChartReadyEvent, ChartSelectionChangedEvent, GoogleChartComponent } fro
       (ready)="onChartReady($event)"
       (select)="onChartSelect($event)"
       (error)="onChartError($event)"
-      (mouseover)="onMouseOver($event)"
-      (mouseleave)="onMouseLeave()"
+      (chartMouseOver)="onMouseOver($event)"
+      (chartMouseLeave)="onMouseLeave()"
     >
     </google-chart>
 

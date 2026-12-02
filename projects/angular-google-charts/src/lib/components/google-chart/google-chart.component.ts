@@ -4,15 +4,14 @@ import {
   Component,
   DestroyRef,
   ElementRef,
-  EventEmitter,
   inject,
-  Input,
   OnChanges,
   OnDestroy,
   OnInit,
-  Output,
   PLATFORM_ID,
-  SimpleChanges
+  SimpleChanges,
+  input,
+  output
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable, ReplaySubject, Subscription } from 'rxjs';
@@ -50,16 +49,14 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
   /**
    * The type of the chart to create.
    */
-  @Input()
-  public type!: ChartType | `${ChartType}`;
+  public readonly type = input.required<ChartType | `${ChartType}`>();
 
   /**
    * Data used to initialize the table.
    *
    * This must also contain all roles that are set in the `columns` property.
    */
-  @Input()
-  public data!: Row[];
+  public readonly data = input<Row[]>();
 
   /**
    * The columns the `data` consists of.
@@ -67,39 +64,34 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
    *
    * If {@link https://developers.google.com/chart/interactive/docs/roles roles} should be applied, they must be included in this array as well.
    */
-  @Input()
-  public columns?: Column[];
+  public readonly columns = input<Column[]>();
 
   /**
    * A convenience property used to set the title of the chart.
    *
    * This can also be set using `options.title`, which, if existant, will overwrite this value.
    */
-  @Input()
-  public title?: string;
+  public readonly title = input<string>();
 
   /**
    * A convenience property used to set the width of the chart in pixels.
    *
    * This can also be set using `options.width`, which, if existant, will overwrite this value.
    */
-  @Input()
-  public width?: number;
+  public readonly width = input<number>();
 
   /**
    * A convenience property used to set the height of the chart in pixels.
    *
    * This can also be set using `options.height`, which, if existant, will overwrite this value.
    */
-  @Input()
-  public height?: number;
+  public readonly height = input<number>();
 
   /**
    * The chart-specific options. All options listen in the Google Charts documentation applying
    * to the chart type specified can be used here.
    */
-  @Input()
-  public options: object = {};
+  public readonly options = input<object>({});
 
   /**
    * A view over the dashboard's shared data table.
@@ -107,8 +99,7 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
    * This is especially useful when the chart is used inside a dashboard and should only consume
    * a subset or reordering of the dashboard columns.
    */
-  @Input()
-  public view?: object | string;
+  public readonly view = input<object | string>();
 
   /**
    * Used to change the displayed value of the specified column in all rows.
@@ -116,8 +107,7 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
    * Each array element must consist of an instance of a [`formatter`](https://developers.google.com/chart/interactive/docs/reference#formatters)
    * and the index of the column you want the formatter to get applied to.
    */
-  @Input()
-  public formatters?: Formatter[];
+  public readonly formatters = input<Formatter[]>();
 
   /**
    * If this is set to `true`, the chart will be redrawn whenever its element changes size,
@@ -127,23 +117,17 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
    *
    * Note that this can impact performance.
    */
-  @Input()
-  public dynamicResize = false;
+  public readonly dynamicResize = input(false);
 
-  @Output()
-  public ready = new EventEmitter<ChartReadyEvent>();
+  public readonly ready = output<ChartReadyEvent>();
 
-  @Output()
-  public error = new EventEmitter<ChartErrorEvent>();
+  public readonly error = output<ChartErrorEvent>();
 
-  @Output()
-  public select = new EventEmitter<ChartSelectionChangedEvent>();
+  public readonly select = output<ChartSelectionChangedEvent>();
 
-  @Output()
-  public mouseover = new EventEmitter<ChartMouseOverEvent>();
+  public readonly chartMouseOver = output<ChartMouseOverEvent>();
 
-  @Output()
-  public mouseleave = new EventEmitter<ChartMouseLeaveEvent>();
+  public readonly chartMouseLeave = output<ChartMouseLeaveEvent>();
 
   private resizeSubscription?: Subscription;
 
@@ -179,13 +163,7 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
   }
 
   public ngOnInit() {
-    if (!this.type) {
-      throw new Error(
-        '[GoogleChartComponent] Required input "type" is not set. Please set the type of the chart to create.'
-      );
-    }
-
-    if (!this.data && !this.dashboard) {
+    if (!this.data() && !this.dashboard) {
       throw new Error(
         '[GoogleChartComponent] Required input "data" is not set. Please set the data for the chart to create.'
       );
@@ -193,17 +171,18 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
 
     // We don't need to load any chart packages, the chart wrapper will handle this for us
     this.scriptLoaderService
-      .loadChartPackages(getPackageForChart(this.type))
+      .loadChartPackages(getPackageForChart(this.type()))
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
-        this.dataTable = createDataTable(this.data, this.columns, this.formatters);
+        this.dataTable = createDataTable(this.data(), this.columns(), this.formatters());
 
         // Only ever create the wrapper once to allow animations to happen when something changes.
+        const view = this.view();
         this.wrapper = new google.visualization.ChartWrapper({
           container: this.element.nativeElement,
-          chartType: this.type,
+          chartType: this.type(),
           ...(this.dataTable ? { dataTable: this.dataTable } : {}),
-          ...(this.view ? { view: this.view } : {}),
+          ...(view ? { view: view } : {}),
           options: this.mergeOptions()
         });
 
@@ -224,13 +203,13 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
     if (this.initialized) {
       let shouldRedraw = false;
       if (changes['data'] || changes['columns'] || changes['formatters']) {
-        this.dataTable = createDataTable(this.data, this.columns, this.formatters);
+        this.dataTable = createDataTable(this.data(), this.columns(), this.formatters());
         this.wrapper?.setDataTable(this.dataTable!);
         shouldRedraw = true;
       }
 
       if (changes['type']) {
-        this.wrapper?.setChartType(this.type);
+        this.wrapper?.setChartType(this.type());
         shouldRedraw = true;
       }
 
@@ -240,7 +219,7 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
       }
 
       if (changes['view']) {
-        this.wrapper?.setView(this.view as any);
+        this.wrapper?.setView(this.view() as any);
         shouldRedraw = true;
       }
 
@@ -283,7 +262,7 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
   private updateResizeListener() {
     this.unsubscribeToResizeIfSubscribed();
 
-    if (this.dynamicResize && isPlatformBrowser(this.platformId)) {
+    if (this.dynamicResize() && isPlatformBrowser(this.platformId)) {
       this.resizeSubscription = this.observeSize()
         .pipe(
           debounceTime(100),
@@ -323,10 +302,10 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
 
   private mergeOptions(): object {
     return {
-      title: this.title,
-      width: this.width,
-      height: this.height,
-      ...this.options
+      title: this.title(),
+      width: this.width(),
+      height: this.height(),
+      ...this.options()
     };
   }
 
@@ -334,14 +313,18 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
     google.visualization.events.removeAllListeners(this.wrapper);
 
     this.registerChartEvent(this.wrapper, 'ready', () => {
-      if (this.dynamicResize) {
+      if (this.dynamicResize()) {
         this.sizeAtLastDraw = this.getSize();
       }
 
       // This could also be done by checking if we already subscribed to the events
       google.visualization.events.removeAllListeners(this.chart);
-      this.registerChartEvent(this.chart, 'onmouseover', (event: ChartMouseOverEvent) => this.mouseover.emit(event));
-      this.registerChartEvent(this.chart, 'onmouseout', (event: ChartMouseLeaveEvent) => this.mouseleave.emit(event));
+      this.registerChartEvent(this.chart, 'onmouseover', (event: ChartMouseOverEvent) =>
+        this.chartMouseOver.emit(event)
+      );
+      this.registerChartEvent(this.chart, 'onmouseout', (event: ChartMouseLeaveEvent) =>
+        this.chartMouseLeave.emit(event)
+      );
       this.registerChartEvent(this.chart, 'select', () => {
         const selection = this.chart?.getSelection();
         if (selection != null) {

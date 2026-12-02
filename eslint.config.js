@@ -20,6 +20,7 @@ module.exports = defineConfig(
   {
     files: ['projects/angular-google-charts/**/*.ts'],
     rules: {
+      // `error` and `select` don't reach the components as native events: neither bubbles from charts
       '@angular-eslint/no-output-native': 'off',
       '@angular-eslint/component-selector': 'off',
       '@angular-eslint/directive-selector': 'off',

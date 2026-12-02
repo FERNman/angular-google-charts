@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, viewChild } from '@angular/core';
 import { ChartEditorComponent, GoogleChartComponent } from 'angular-google-charts';
 
 @Component({
@@ -36,8 +36,8 @@ import { ChartEditorComponent, GoogleChartComponent } from 'angular-google-chart
   ]
 })
 export class ChartEditorDemoComponent {
-  @ViewChild(ChartEditorComponent) editor!: ChartEditorComponent;
-  @ViewChild('myChart') chart!: GoogleChartComponent;
+  readonly editor = viewChild.required(ChartEditorComponent);
+  readonly chart = viewChild.required<GoogleChartComponent>('myChart');
 
   readonly chartType = 'PieChart';
   chartColumns = ['Category', 'Value'];
@@ -49,8 +49,8 @@ export class ChartEditorDemoComponent {
   ];
 
   editChart() {
-    this.editor
-      .editChart(this.chart)
+    this.editor()
+      .editChart(this.chart())
       .afterClosed()
       .subscribe(result => {
         if (result) {

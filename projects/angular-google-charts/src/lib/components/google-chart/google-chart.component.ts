@@ -1,3 +1,4 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,6 +12,7 @@ import {
   OnInit,
   Optional,
   Output,
+  PLATFORM_ID,
   SimpleChanges
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -146,6 +148,7 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
   private wrapperReadySubject = new ReplaySubject<google.visualization.ChartWrapper>(1);
   private initialized = false;
   private readonly destroyRef = inject(DestroyRef);
+  private readonly platformId = inject(PLATFORM_ID);
 
   private eventListeners = new Map<any, { eventName: string; callback: (...args: any[]) => void; handle: any }>();
 
@@ -282,7 +285,7 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
   private updateResizeListener() {
     this.unsubscribeToResizeIfSubscribed();
 
-    if (this.dynamicResize) {
+    if (this.dynamicResize && isPlatformBrowser(this.platformId)) {
       this.resizeSubscription = fromEvent(window, 'resize', { passive: true })
         .pipe(debounceTime(100))
         .subscribe(() => {

@@ -1,5 +1,6 @@
+import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, lastValueFrom, toArray } from 'rxjs';
 
 import { ScriptLoaderService } from 'angular-google-charts';
 
@@ -77,6 +78,16 @@ describe('ScriptLoaderService', () => {
 
     expect(google.visualization.PieChart).toBeDefined();
     expect(document.querySelectorAll('script[src*="gstatic.com/charts/loader.js"]').length).toBe(1);
+  });
+
+  it('should not load anything during server-side rendering', async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'server' }] });
+    const service = TestBed.inject(ScriptLoaderService);
+
+    const emissions = await lastValueFrom(service.loadChartPackages('corechart').pipe(toArray()));
+
+    expect(emissions).toEqual([]);
+    expect(document.querySelectorAll('script[src*="gstatic.com/charts"]').length).toBe(0);
   });
 
   it('should add only one script element with multiple sequential calls', async () => {

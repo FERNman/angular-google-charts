@@ -1,4 +1,5 @@
 import { ChartType } from '../src/lib/types/chart-type';
+import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { render, waitFor } from '@testing-library/angular';
 
@@ -129,6 +130,23 @@ describe('GoogleChartComponent', () => {
     fixture.destroy();
     await firstValueFrom(TestBed.inject(ScriptLoaderService).loadChartPackages('corechart'));
 
+    expect(() => fixture.componentInstance.chartWrapper).toThrowError(/before it was fully initialized/);
+  });
+
+  it('should neither load google charts nor listen for resizes during server-side rendering', async () => {
+    const addEventListener = spyOn(window, 'addEventListener').and.callThrough();
+
+    const { fixture } = await render(GoogleChart, {
+      componentInputs: {
+        type: ChartType.PieChart,
+        columns: ['Task', 'Hours per Day'],
+        data: [['Work', 11]],
+        dynamicResize: true
+      },
+      providers: [{ provide: PLATFORM_ID, useValue: 'server' }]
+    });
+
+    expect(addEventListener).not.toHaveBeenCalledWith('resize', jasmine.anything(), jasmine.anything());
     expect(() => fixture.componentInstance.chartWrapper).toThrowError(/before it was fully initialized/);
   });
 

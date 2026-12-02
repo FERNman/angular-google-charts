@@ -52,7 +52,6 @@
             "aot": true,
             "outputPath": "dist/playground",
             "index": "projects/playground/src/index.html",
-            "polyfills": ["zone.js"],
             "browser": "projects/playground/src/main.standalone.ts",
             "tsConfig": "projects/playground/tsconfig.standalone.json",
             "assets": ["projects/playground/src/favicon.ico", "projects/playground/src/assets"],
@@ -62,6 +61,7 @@
           "configurations": {
             "legacy": {
               "browser": "projects/playground/src/main.modules.ts",
+              "polyfills": ["zone.js"],
               "tsConfig": "projects/playground/tsconfig.modules.json"
             },
             "production": {

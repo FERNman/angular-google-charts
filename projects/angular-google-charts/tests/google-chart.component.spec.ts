@@ -1,9 +1,9 @@
 import { ChartType } from '../src/lib/types/chart-type';
-import { PLATFORM_ID } from '@angular/core';
+import { Component, PLATFORM_ID, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { render, waitFor } from '@testing-library/angular';
 
-import { GoogleChartComponent, ScriptLoaderService } from 'angular-google-charts';
+import { GoogleChartComponent, Row, ScriptLoaderService } from 'angular-google-charts';
 import { firstValueFrom } from 'rxjs';
 
 describe('GoogleChartComponent', () => {
@@ -182,6 +182,33 @@ describe('GoogleChartComponent', () => {
     // Redrawing changes the element's height, which must not trigger further redraws
     await settle();
     expect(draws).toBe(drawsBeforeResize + 1);
+  });
+
+  it('should update its parent through outputs in a zoneless app', async () => {
+    @Component({
+      imports: [GoogleChartComponent],
+      template: `
+        <google-chart type="PieChart" [data]="data" (ready)="readyCount = readyCount + 1" />
+        <span>{{ readyCount }}</span>
+      `
+    })
+    class ZonelessHostComponent {
+      public data: Row[] = [
+        ['Work', 11],
+        ['Eat', 2]
+      ];
+      public readyCount = 0;
+    }
+
+    const { container } = await render(ZonelessHostComponent, {
+      providers: [provideZonelessChangeDetection()]
+    });
+
+    await waitFor(() => {
+      if (container.querySelector('span')?.textContent !== '1') {
+        throw new Error('The parent was not updated after the chart emitted ready');
+      }
+    });
   });
 
   // TODO: Test changing the input properties dynamically and checking if the chart updates accordingly.

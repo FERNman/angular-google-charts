@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { GoogleChart, ChartReadyEvent, ChartSelectionChangedEvent } from 'angular-google-charts';
+import { ChartReadyEvent, ChartSelectionChangedEvent, GoogleChartComponent } from 'angular-google-charts';
 
 @Component({
   selector: 'app-events-demo',
   standalone: true,
-  imports: [GoogleChart, CommonModule],
+  imports: [GoogleChartComponent, CommonModule],
   template: `
     <h2>Chart Events Demo</h2>
     <google-chart

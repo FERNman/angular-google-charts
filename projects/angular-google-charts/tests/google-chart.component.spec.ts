@@ -3,12 +3,12 @@ import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { render, waitFor } from '@testing-library/angular';
 
-import { GoogleChart, ScriptLoaderService } from 'angular-google-charts';
+import { GoogleChartComponent, ScriptLoaderService } from 'angular-google-charts';
 import { firstValueFrom } from 'rxjs';
 
 describe('GoogleChartComponent', () => {
   it('should render a chart', async () => {
-    const { container, fixture } = await render(GoogleChart, {
+    const { container, fixture } = await render(GoogleChartComponent, {
       componentInputs: {
         type: ChartType.PieChart,
         columns: ['Task', 'Hours per Day'],
@@ -27,7 +27,7 @@ describe('GoogleChartComponent', () => {
 
   it('should throw error when type is not provided', async () => {
     await expectAsync(
-      render(GoogleChart, {
+      render(GoogleChartComponent, {
         componentInputs: {
           columns: ['Task', 'Hours per Day'],
           data: [
@@ -44,7 +44,7 @@ describe('GoogleChartComponent', () => {
 
   it('should throw error when data is not provided', async () => {
     await expectAsync(
-      render(GoogleChart, {
+      render(GoogleChartComponent, {
         componentInputs: {
           type: ChartType.PieChart,
           columns: ['Task', 'Hours per Day']
@@ -58,7 +58,7 @@ describe('GoogleChartComponent', () => {
   it('should update chart when data changes', async () => {
     const columns = ['Task', 'Hours per Day'];
 
-    const { rerender, container, fixture } = await render(GoogleChart, {
+    const { rerender, container, fixture } = await render(GoogleChartComponent, {
       componentInputs: {
         type: ChartType.PieChart,
         columns,
@@ -94,7 +94,7 @@ describe('GoogleChartComponent', () => {
   });
 
   it('should remove listeners and clear the chart on destroy', async () => {
-    const { fixture } = await render(GoogleChart, {
+    const { fixture } = await render(GoogleChartComponent, {
       componentInputs: {
         type: ChartType.PieChart,
         columns: ['Task', 'Hours per Day'],
@@ -119,7 +119,7 @@ describe('GoogleChartComponent', () => {
   });
 
   it('should not create the chart when destroyed before google charts loaded', async () => {
-    const { fixture } = await render(GoogleChart, {
+    const { fixture } = await render(GoogleChartComponent, {
       componentInputs: {
         type: ChartType.PieChart,
         columns: ['Task', 'Hours per Day'],
@@ -136,7 +136,7 @@ describe('GoogleChartComponent', () => {
   it('should neither load google charts nor listen for resizes during server-side rendering', async () => {
     const addEventListener = spyOn(window, 'addEventListener').and.callThrough();
 
-    const { fixture } = await render(GoogleChart, {
+    const { fixture } = await render(GoogleChartComponent, {
       componentInputs: {
         type: ChartType.PieChart,
         columns: ['Task', 'Hours per Day'],
@@ -152,7 +152,7 @@ describe('GoogleChartComponent', () => {
 
   it('should redraw when its element is resized and dynamicResize is enabled', async () => {
     const settle = () => new Promise(resolve => setTimeout(resolve, 500));
-    const { fixture } = await render(GoogleChart, {
+    const { fixture } = await render(GoogleChartComponent, {
       componentInputs: {
         type: ChartType.PieChart,
         columns: ['Task', 'Hours per Day'],

@@ -23,5 +23,5 @@ export * from './lib/services/script-loader.service';
 export * from './lib/google-charts.module';
 export * from './lib/providers';
 
-// Standalone components
+// Deprecated aliases for the former standalone component names
 export * from './lib/standalone';

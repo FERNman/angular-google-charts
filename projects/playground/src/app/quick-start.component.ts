@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { GoogleChart } from 'angular-google-charts';
+import { GoogleChartComponent } from 'angular-google-charts';
 
 @Component({
   selector: 'app-quick-start',
   standalone: true,
-  imports: [GoogleChart],
+  imports: [GoogleChartComponent],
   template: `
     <h1>My Dashboard</h1>
     <google-chart

@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { render, waitFor } from '@testing-library/angular';
 
-import { Column, ControlWrapper, Dashboard, GoogleChart, Row } from 'angular-google-charts';
+import { Column, ControlWrapperComponent, DashboardComponent, GoogleChartComponent, Row } from 'angular-google-charts';
 
 const DASHBOARD_TIMEOUT = 20000;
 
@@ -18,7 +18,7 @@ async function waitForAdvancedDashboardReady(host: AdvancedDashboardTestHostComp
 
 @Component({
   standalone: true,
-  imports: [Dashboard, ControlWrapper, GoogleChart],
+  imports: [DashboardComponent, ControlWrapperComponent, GoogleChartComponent],
   template: `
     <dashboard [data]="salesData" [columns]="salesColumns" (ready)="dashboardReadyCount = dashboardReadyCount + 1">
       <control-wrapper [for]="[salesChart, regionChart]" type="DateRangeFilter" [options]="dateFilterOptions">

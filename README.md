@@ -34,12 +34,12 @@ Import the components you need and use them in your templates. No providers are 
 ```typescript
 // app.component.ts
 import { Component } from '@angular/core';
-import { GoogleChart, ChartType } from 'angular-google-charts';
+import { ChartType, GoogleChartComponent } from 'angular-google-charts';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [GoogleChart],
+  imports: [GoogleChartComponent],
   template: `
     <h1>My Dashboard</h1>
     <google-chart
@@ -89,24 +89,24 @@ bootstrapApplication(AppComponent, {
 
 ## Available Standalone Components
 
-All components are available as standalone versions:
+All components are standalone:
 
-- **`GoogleChart`** - Main chart component
-- **`ChartWrapper`** - 1:1 wrapper for Google's ChartWrapper
-- **`Dashboard`** - Dashboard container with controls
-- **`ControlWrapper`** - Interactive chart controls
-- **`ChartEditor`** - Chart editing interface
+- **`GoogleChartComponent`** - Main chart component
+- **`ChartWrapperComponent`** - 1:1 wrapper for Google's ChartWrapper
+- **`DashboardComponent`** - Dashboard container with controls
+- **`ControlWrapperComponent`** - Interactive chart controls
+- **`ChartEditorComponent`** - Chart editing interface
 
 ### Usage Examples
 
 **Basic Chart:**
 
 ```typescript
-import { GoogleChart } from 'angular-google-charts';
+import { GoogleChartComponent } from 'angular-google-charts';
 
 @Component({
   standalone: true,
-  imports: [GoogleChart],
+  imports: [GoogleChartComponent],
   template: `<google-chart [type]="type" [data]="data"></google-chart>`
 })
 ```
@@ -114,11 +114,11 @@ import { GoogleChart } from 'angular-google-charts';
 **Dashboard with Controls:**
 
 ```typescript
-import { Dashboard, ControlWrapper, GoogleChart } from 'angular-google-charts';
+import { ControlWrapperComponent, DashboardComponent, GoogleChartComponent } from 'angular-google-charts';
 
 @Component({
   standalone: true,
-  imports: [Dashboard, ControlWrapper, GoogleChart],
+  imports: [DashboardComponent, ControlWrapperComponent, GoogleChartComponent],
   template: `
     <dashboard [data]="dashboardData" [columns]="dashboardColumns">
       <control-wrapper [for]="myChart" type="CategoryFilter"></control-wrapper>
@@ -222,7 +222,7 @@ Create powerful dashboards with multiple charts and controls:
 ```typescript
 @Component({
   standalone: true,
-  imports: [Dashboard, ControlWrapper, GoogleChart],
+  imports: [DashboardComponent, ControlWrapperComponent, GoogleChartComponent],
   template: `
     <dashboard [data]="salesData" [columns]="salesColumns">
       <!-- Date range filter -->
@@ -254,11 +254,11 @@ Enable users to customize charts with the built-in editor:
 
 ```typescript
 import { Component, ViewChild } from '@angular/core';
-import { ChartEditor, GoogleChart } from 'angular-google-charts';
+import { ChartEditorComponent, GoogleChartComponent } from 'angular-google-charts';
 
 @Component({
   standalone: true,
-  imports: [ChartEditor, GoogleChart],
+  imports: [ChartEditorComponent, GoogleChartComponent],
   template: `
     <chart-editor></chart-editor>
     <google-chart #myChart [type]="chartType" [data]="chartData"></google-chart>
@@ -266,8 +266,8 @@ import { ChartEditor, GoogleChart } from 'angular-google-charts';
   `
 })
 export class EditableChart {
-  @ViewChild(ChartEditor) editor!: ChartEditor;
-  @ViewChild('myChart') chart!: GoogleChart;
+  @ViewChild(ChartEditorComponent) editor!: ChartEditorComponent;
+  @ViewChild('myChart') chart!: GoogleChartComponent;
 
   editChart() {
     this.editor
@@ -317,12 +317,12 @@ Create reusable chart components:
 
 ```typescript
 import { Component, Input } from '@angular/core';
-import { GoogleChart } from 'angular-google-charts';
+import { GoogleChartComponent } from 'angular-google-charts';
 
 @Component({
   selector: 'sales-chart',
   standalone: true,
-  imports: [GoogleChart],
+  imports: [GoogleChartComponent],
   template: `
     <google-chart type="ComboChart" [data]="processedData" [options]="chartOptions" [width]="width" [height]="height">
     </google-chart>
@@ -375,7 +375,7 @@ Load charts only when needed:
 
 ```typescript
 async loadChart() {
-  const { GoogleChart } = await import('angular-google-charts');
+  const { GoogleChartComponent } = await import('angular-google-charts');
   // Use the component dynamically
 }
 ```
@@ -401,7 +401,7 @@ To migrate to standalone components:
    import { GoogleChartsModule } from 'angular-google-charts';
 
    // After
-   import { GoogleChart } from 'angular-google-charts';
+   import { GoogleChartComponent } from 'angular-google-charts';
    ```
 
 2. **Update bootstrap:**
@@ -418,7 +418,7 @@ To migrate to standalone components:
    ```typescript
    @Component({
      standalone: true,
-     imports: [GoogleChart], // Add specific imports
+     imports: [GoogleChartComponent], // Add specific imports
      // ... rest of component
    })
    ```

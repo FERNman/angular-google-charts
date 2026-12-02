@@ -8,7 +8,7 @@ import { GoogleChartComponent } from './components/google-chart/google-chart.com
 import { GoogleChartsConfig, GOOGLE_CHARTS_CONFIG } from './types/google-charts-config';
 
 @NgModule({
-  declarations: [
+  imports: [
     GoogleChartComponent,
     ChartWrapperComponent,
     DashboardComponent,

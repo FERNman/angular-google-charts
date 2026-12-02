@@ -47,13 +47,13 @@
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:browser",
+          "builder": "@angular-devkit/build-angular:application",
           "options": {
             "aot": true,
             "outputPath": "dist/playground",
             "index": "projects/playground/src/index.html",
             "polyfills": ["zone.js"],
-            "main": "projects/playground/src/main.standalone.ts",
+            "browser": "projects/playground/src/main.standalone.ts",
             "tsConfig": "projects/playground/tsconfig.standalone.json",
             "assets": ["projects/playground/src/favicon.ico", "projects/playground/src/assets"],
             "styles": ["projects/playground/src/styles.scss"],
@@ -61,7 +61,7 @@
           },
           "configurations": {
             "legacy": {
-              "main": "projects/playground/src/main.modules.ts",
+              "browser": "projects/playground/src/main.modules.ts",
               "tsConfig": "projects/playground/tsconfig.modules.json"
             },
             "production": {
@@ -77,8 +77,6 @@
               "namedChunks": false,
               "aot": true,
               "extractLicenses": true,
-              "vendorChunk": false,
-              "buildOptimizer": true,
               "budgets": [
                 {
                   "type": "initial",
@@ -96,14 +94,14 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "playground:build"
+            "buildTarget": "playground:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "playground:build:production"
+              "buildTarget": "playground:build:production"
             },
             "standalone": {
-              "browserTarget": "playground:build:standalone"
+              "buildTarget": "playground:build:standalone"
             }
           }
         },

@@ -93,6 +93,15 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
   public options: object = {};
 
   /**
+   * A view over the dashboard's shared data table.
+   *
+   * This is especially useful when the chart is used inside a dashboard and should only consume
+   * a subset or reordering of the dashboard columns.
+   */
+  @Input()
+  public view?: object | string;
+
+  /**
    * Used to change the displayed value of the specified column in all rows.
    *
    * Each array element must consist of an instance of a [`formatter`](https://developers.google.com/chart/interactive/docs/reference#formatters)
@@ -169,7 +178,7 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
       );
     }
 
-    if (!this.data) {
+    if (!this.data && !this.dashboard) {
       throw new Error(
         '[GoogleChartComponent] Required input "data" is not set. Please set the data for the chart to create.'
       );
@@ -183,7 +192,8 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
       this.wrapper = new google.visualization.ChartWrapper({
         container: this.element.nativeElement,
         chartType: this.type,
-        dataTable: this.dataTable,
+        ...(this.dataTable ? { dataTable: this.dataTable } : {}),
+        ...(this.view ? { view: this.view } : {}),
         options: this.mergeOptions()
       });
 
@@ -217,6 +227,11 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
 
       if (changes['options'] || changes['width'] || changes['height'] || changes['title']) {
         this.wrapper?.setOptions(this.mergeOptions());
+        shouldRedraw = true;
+      }
+
+      if (changes['view']) {
+        this.wrapper?.setView(this.view as any);
         shouldRedraw = true;
       }
 

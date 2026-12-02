@@ -1,5 +1,6 @@
-import { Inject, Injectable, LOCALE_ID, NgZone } from '@angular/core';
-import { Observable, of, Subject } from 'rxjs';
+import { isPlatformBrowser } from '@angular/common';
+import { Inject, Injectable, LOCALE_ID, NgZone, PLATFORM_ID } from '@angular/core';
+import { EMPTY, Observable, of, Subject } from 'rxjs';
 import { map, mergeMap, switchMap } from 'rxjs/operators';
 
 import { getDefaultConfig } from '../helpers/get-default-config';
@@ -14,7 +15,8 @@ export class ScriptLoaderService {
   constructor(
     private zone: NgZone,
     @Inject(LOCALE_ID) private localeId: string,
-    @Inject(GOOGLE_CHARTS_LAZY_CONFIG) private readonly config$: Observable<GoogleChartsConfig>
+    @Inject(GOOGLE_CHARTS_LAZY_CONFIG) private readonly config$: Observable<GoogleChartsConfig>,
+    @Inject(PLATFORM_ID) private readonly platformId: object
   ) {}
 
   /**
@@ -41,8 +43,13 @@ export class ScriptLoaderService {
    *
    * @param packages The packages to load.
    * @returns A stream emitting as soon as the chart packages are loaded.
+   * During server-side rendering, the stream completes without emitting.
    */
   public loadChartPackages(...packages: string[]): Observable<void> {
+    if (!isPlatformBrowser(this.platformId)) {
+      return EMPTY;
+    }
+
     return this.loadScript().pipe(
       mergeMap(() => this.config$),
       map(config => ({ ...getDefaultConfig(), ...(config || {}) })),

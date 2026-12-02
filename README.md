@@ -354,6 +354,10 @@ export class SalesChart {
 }
 ```
 
+### Server-Side Rendering
+
+The components are safe to use with server-side rendering. On the server, they render empty host elements and don't load the Google Charts script. `loadChartPackages()` completes without emitting there. The charts are drawn in the browser once the app has loaded or hydrated.
+
 ## Performance Optimization
 
 ### Preloading Scripts

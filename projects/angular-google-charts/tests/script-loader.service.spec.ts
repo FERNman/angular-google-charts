@@ -74,6 +74,17 @@ describe('ScriptLoaderService', () => {
   //   await expectAsync(promise).toBeRejectedWithError();
   // });
 
+  it('should load when the loader script was already added to the page', async () => {
+    const script = document.createElement('script');
+    script.src = 'https://www.gstatic.com/charts/loader.js';
+    document.head.appendChild(script);
+
+    await loadChartPackages('corechart');
+
+    expect(google.visualization.PieChart).toBeDefined();
+    expect(document.querySelectorAll('script[src*="gstatic.com/charts/loader.js"]').length).toBe(1);
+  });
+
   it('should add only one script element with multiple sequential calls', async () => {
     await loadChartPackages('corechart');
     const scriptsAfterFirst = document.querySelectorAll('script[src*="gstatic.com/charts/loader.js"]');

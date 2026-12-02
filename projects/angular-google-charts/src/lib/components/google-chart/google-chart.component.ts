@@ -1,8 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   EventEmitter,
+  inject,
   Input,
   OnChanges,
   OnDestroy,
@@ -11,11 +13,13 @@ import {
   Output,
   SimpleChanges
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { fromEvent, Observable, ReplaySubject, Subscription } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 
 import { getPackageForChart } from '../../helpers/get-package-for-chart';
 import { createDataTable } from '../../helpers/create-data-table';
+import { destroyWrapper } from '../../helpers/destroy-wrapper';
 import { ScriptLoaderService } from '../../services/script-loader.service';
 import { ChartType } from '../../types/chart-type';
 import {
@@ -141,6 +145,7 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
   private wrapper: google.visualization.ChartWrapper | undefined;
   private wrapperReadySubject = new ReplaySubject<google.visualization.ChartWrapper>(1);
   private initialized = false;
+  private readonly destroyRef = inject(DestroyRef);
 
   private eventListeners = new Map<any, { eventName: string; callback: (...args: any[]) => void; handle: any }>();
 
@@ -185,25 +190,28 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
     }
 
     // We don't need to load any chart packages, the chart wrapper will handle this for us
-    this.scriptLoaderService.loadChartPackages(getPackageForChart(this.type)).subscribe(() => {
-      this.dataTable = createDataTable(this.data, this.columns, this.formatters);
+    this.scriptLoaderService
+      .loadChartPackages(getPackageForChart(this.type))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.dataTable = createDataTable(this.data, this.columns, this.formatters);
 
-      // Only ever create the wrapper once to allow animations to happen when something changes.
-      this.wrapper = new google.visualization.ChartWrapper({
-        container: this.element.nativeElement,
-        chartType: this.type,
-        ...(this.dataTable ? { dataTable: this.dataTable } : {}),
-        ...(this.view ? { view: this.view } : {}),
-        options: this.mergeOptions()
+        // Only ever create the wrapper once to allow animations to happen when something changes.
+        this.wrapper = new google.visualization.ChartWrapper({
+          container: this.element.nativeElement,
+          chartType: this.type,
+          ...(this.dataTable ? { dataTable: this.dataTable } : {}),
+          ...(this.view ? { view: this.view } : {}),
+          options: this.mergeOptions()
+        });
+
+        this.registerChartEvents();
+
+        this.wrapperReadySubject.next(this.wrapper);
+        this.initialized = true;
+
+        this.drawChart();
       });
-
-      this.registerChartEvents();
-
-      this.wrapperReadySubject.next(this.wrapper);
-      this.initialized = true;
-
-      this.drawChart();
-    });
   }
 
   public ngOnChanges(changes: SimpleChanges) {
@@ -243,6 +251,11 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
 
   public ngOnDestroy(): void {
     this.unsubscribeToResizeIfSubscribed();
+
+    this.eventListeners.clear();
+    if (this.wrapper) {
+      destroyWrapper(this.wrapper);
+    }
   }
 
   /**

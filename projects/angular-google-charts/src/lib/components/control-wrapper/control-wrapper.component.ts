@@ -1,14 +1,18 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   EventEmitter,
   HostBinding,
+  inject,
   Input,
   OnChanges,
+  OnDestroy,
   OnInit,
   Output,
   SimpleChanges
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReplaySubject } from 'rxjs';
 import { ScriptLoaderService } from '../../services/script-loader.service';
 import { FilterType } from '../../types/control-type';
@@ -22,7 +26,7 @@ import { ChartBase } from '../chart-base/chart-base.component';
   exportAs: 'controlWrapper',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ControlWrapperComponent implements OnInit, OnChanges {
+export class ControlWrapperComponent implements OnInit, OnChanges, OnDestroy {
   /**
    * Charts controlled by this control wrapper. Can be a single chart or an array of charts.
    */
@@ -104,6 +108,7 @@ export class ControlWrapperComponent implements OnInit, OnChanges {
 
   private _controlWrapper?: google.visualization.ControlWrapper;
   private wrapperReadySubject = new ReplaySubject<google.visualization.ControlWrapper>(1);
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor(private loaderService: ScriptLoaderService) {}
 
@@ -123,9 +128,12 @@ export class ControlWrapperComponent implements OnInit, OnChanges {
   }
 
   public ngOnInit() {
-    this.loaderService.loadChartPackages('controls').subscribe(() => {
-      this.createControlWrapper();
-    });
+    this.loaderService
+      .loadChartPackages('controls')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.createControlWrapper();
+      });
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -143,6 +151,12 @@ export class ControlWrapperComponent implements OnInit, OnChanges {
 
     if (changes['state']) {
       this._controlWrapper.setState(this.state || {});
+    }
+  }
+
+  public ngOnDestroy(): void {
+    if (this._controlWrapper) {
+      google.visualization.events.removeAllListeners(this._controlWrapper);
     }
   }
 

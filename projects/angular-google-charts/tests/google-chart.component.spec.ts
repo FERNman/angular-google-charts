@@ -1,7 +1,8 @@
 import { ChartType } from '../src/lib/types/chart-type';
+import { TestBed } from '@angular/core/testing';
 import { render, waitFor } from '@testing-library/angular';
 
-import { GoogleChart } from 'angular-google-charts';
+import { GoogleChart, ScriptLoaderService } from 'angular-google-charts';
 import { firstValueFrom } from 'rxjs';
 
 describe('GoogleChartComponent', () => {
@@ -89,6 +90,46 @@ describe('GoogleChartComponent', () => {
     await waitFor(() => expect(container.querySelector('svg')?.outerHTML).not.toBe(initialSvg));
 
     expect(container.querySelector('svg')).toBeVisible();
+  });
+
+  it('should remove listeners and clear the chart on destroy', async () => {
+    const { fixture } = await render(GoogleChart, {
+      componentInputs: {
+        type: ChartType.PieChart,
+        columns: ['Task', 'Hours per Day'],
+        data: [
+          ['Work', 11],
+          ['Eat', 2]
+        ]
+      }
+    });
+    await firstValueFrom(fixture.componentInstance.ready);
+
+    const wrapper = fixture.componentInstance.chartWrapper;
+    const chart = wrapper.getChart() as google.visualization.PieChart;
+    const removeAllListeners = spyOn(google.visualization.events, 'removeAllListeners').and.callThrough();
+    const clearChart = spyOn(chart, 'clearChart').and.callThrough();
+
+    fixture.destroy();
+
+    expect(removeAllListeners).toHaveBeenCalledWith(wrapper);
+    expect(removeAllListeners).toHaveBeenCalledWith(chart);
+    expect(clearChart).toHaveBeenCalled();
+  });
+
+  it('should not create the chart when destroyed before google charts loaded', async () => {
+    const { fixture } = await render(GoogleChart, {
+      componentInputs: {
+        type: ChartType.PieChart,
+        columns: ['Task', 'Hours per Day'],
+        data: [['Work', 11]]
+      }
+    });
+
+    fixture.destroy();
+    await firstValueFrom(TestBed.inject(ScriptLoaderService).loadChartPackages('corechart'));
+
+    expect(() => fixture.componentInstance.chartWrapper).toThrowError(/before it was fully initialized/);
   });
 
   // TODO: Test changing the input properties dynamically and checking if the chart updates accordingly.

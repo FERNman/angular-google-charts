@@ -150,6 +150,40 @@ describe('GoogleChartComponent', () => {
     expect(() => fixture.componentInstance.chartWrapper).toThrowError(/before it was fully initialized/);
   });
 
+  it('should redraw when its element is resized and dynamicResize is enabled', async () => {
+    const settle = () => new Promise(resolve => setTimeout(resolve, 500));
+    const { fixture } = await render(GoogleChart, {
+      componentInputs: {
+        type: ChartType.PieChart,
+        columns: ['Task', 'Hours per Day'],
+        data: [
+          ['Work', 11],
+          ['Eat', 2]
+        ],
+        dynamicResize: true
+      }
+    });
+    let draws = 0;
+    fixture.componentInstance.ready.subscribe(() => draws++);
+    const waitForDraws = (count: number) =>
+      waitFor(() => {
+        if (draws < count) {
+          throw new Error(`Expected ${count} draws, got ${draws}`);
+        }
+      });
+
+    await waitForDraws(1);
+    await settle();
+    const drawsBeforeResize = draws;
+
+    (fixture.nativeElement as HTMLElement).style.width = '300px';
+    await waitForDraws(drawsBeforeResize + 1);
+
+    // Redrawing changes the element's height, which must not trigger further redraws
+    await settle();
+    expect(draws).toBe(drawsBeforeResize + 1);
+  });
+
   // TODO: Test changing the input properties dynamically and checking if the chart updates accordingly.
   // TODO: Test for chart events like selection, error, etc.
 });

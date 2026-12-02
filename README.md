@@ -147,13 +147,13 @@ All Google Charts types are supported. Check the [ChartType file](https://github
 
 #### Optional Properties
 
-| Property          | Type          | Description                  |
-| ----------------- | ------------- | ---------------------------- |
-| `[title]`         | `string`      | Chart title                  |
-| `[width]`         | `number`      | Width in pixels              |
-| `[height]`        | `number`      | Height in pixels             |
-| `[formatters]`    | `Formatter[]` | Data formatters              |
-| `[dynamicResize]` | `boolean`     | Auto-resize on window resize |
+| Property          | Type          | Description                                |
+| ----------------- | ------------- | ------------------------------------------ |
+| `[title]`         | `string`      | Chart title                                |
+| `[width]`         | `number`      | Width in pixels                            |
+| `[height]`        | `number`      | Height in pixels                           |
+| `[formatters]`    | `Formatter[]` | Data formatters                            |
+| `[dynamicResize]` | `boolean`     | Redraw when the chart's element is resized |
 
 ### Data Format
 
@@ -567,7 +567,7 @@ export class AppModule {}
 
 This project is provided under the [MIT license](https://github.com/FERNman/angular-google-charts/blob/master/LICENSE.md).
 
-## Contributing 🤝 
+## Contributing 🤝
 
 We welcome contributions!
 

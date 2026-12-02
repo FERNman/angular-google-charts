@@ -16,8 +16,8 @@ import {
   SimpleChanges
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { fromEvent, Observable, ReplaySubject, Subscription } from 'rxjs';
-import { debounceTime } from 'rxjs/operators';
+import { Observable, ReplaySubject, Subscription } from 'rxjs';
+import { debounceTime, filter } from 'rxjs/operators';
 
 import { getPackageForChart } from '../../helpers/get-package-for-chart';
 import { createDataTable } from '../../helpers/create-data-table';
@@ -117,9 +117,10 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
   public formatters?: Formatter[];
 
   /**
-   * If this is set to `true`, the chart will be redrawn if the browser window is resized.
-   * Defaults to `false` and should only be used when specifying the width or height of the chart
-   * in percent.
+   * If this is set to `true`, the chart will be redrawn whenever its element changes size,
+   * e.g. when the window or a surrounding container is resized.
+   * Defaults to `false` and should only be used when the size of the chart is relative,
+   * e.g. `style="width: 100%"`.
    *
    * Note that this can impact performance.
    */
@@ -147,6 +148,7 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
   private wrapper: google.visualization.ChartWrapper | undefined;
   private wrapperReadySubject = new ReplaySubject<google.visualization.ChartWrapper>(1);
   private initialized = false;
+  private sizeAtLastDraw?: string;
   private readonly destroyRef = inject(DestroyRef);
   private readonly platformId = inject(PLATFORM_ID);
 
@@ -286,14 +288,34 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
     this.unsubscribeToResizeIfSubscribed();
 
     if (this.dynamicResize && isPlatformBrowser(this.platformId)) {
-      this.resizeSubscription = fromEvent(window, 'resize', { passive: true })
-        .pipe(debounceTime(100))
+      this.resizeSubscription = this.observeSize()
+        .pipe(
+          debounceTime(100),
+          // Drawing can change the element's size, e.g. its height. Only redraw for other size changes.
+          filter(size => size !== this.sizeAtLastDraw)
+        )
         .subscribe(() => {
           if (this.initialized) {
             this.drawChart();
           }
         });
     }
+  }
+
+  /**
+   * Emits the size of the chart's element whenever it changes.
+   */
+  private observeSize(): Observable<string> {
+    return new Observable<string>(subscriber => {
+      const observer = new ResizeObserver(() => subscriber.next(this.getSize()));
+      observer.observe(this.element.nativeElement);
+      return () => observer.disconnect();
+    });
+  }
+
+  private getSize(): string {
+    const { width, height } = (this.element.nativeElement as HTMLElement).getBoundingClientRect();
+    return `${width}x${height}`;
   }
 
   private unsubscribeToResizeIfSubscribed() {
@@ -316,6 +338,10 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
     google.visualization.events.removeAllListeners(this.wrapper);
 
     this.registerChartEvent(this.wrapper, 'ready', () => {
+      if (this.dynamicResize) {
+        this.sizeAtLastDraw = this.getSize();
+      }
+
       // This could also be done by checking if we already subscribed to the events
       google.visualization.events.removeAllListeners(this.chart);
       this.registerChartEvent(this.chart, 'onmouseover', (event: ChartMouseOverEvent) => this.mouseover.emit(event));

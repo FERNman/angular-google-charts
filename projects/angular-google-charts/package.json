@@ -28,7 +28,7 @@
     "@angular/core": ">=16.0.0 <21.0.0"
   },
   "dependencies": {
-    "@types/google.visualization": "0.0.74",
+    "@types/google.visualization": "0.0.75",
     "tslib": "^2.2.0"
   },
   "main": "src/index.ts"

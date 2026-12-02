@@ -4,6 +4,6 @@
     "outDir": "../../out-tsc/app",
     "types": ["google.visualization"]
   },
-  "files": ["src/main.modules.ts", "src/polyfills.ts"],
+  "files": ["src/main.modules.ts"],
   "include": ["src/**/*.d.ts"]
 }

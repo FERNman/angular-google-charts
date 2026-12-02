@@ -122,7 +122,6 @@ export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit {
       this.wrapper.setChartType(this.specs.chartType);
       this.wrapper.setDataTable(this.specs.dataTable as any);
       this.wrapper.setDataSourceUrl(this.specs.dataSourceUrl as any);
-      this.wrapper.setDataSourceUrl(this.specs.dataSourceUrl as any);
       this.wrapper.setQuery(this.specs.query as any);
       this.wrapper.setOptions(this.specs.options as any);
       this.wrapper.setRefreshInterval(this.specs.refreshInterval as any);

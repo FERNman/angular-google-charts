@@ -37,7 +37,7 @@
     "zone.js": "^0.13.3"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^16.2.15",
+    "@angular-devkit/build-angular": "^22.3.0",
     "@angular-eslint/builder": "16.3.1",
     "@angular-eslint/eslint-plugin": "16.3.1",
     "@angular-eslint/eslint-plugin-template": "16.3.1",
@@ -45,7 +45,7 @@
     "@angular-eslint/template-parser": "16.3.1",
     "@angular/animations": "^16.2.12",
     "@angular/cli": "^16.2.15",
-    "@angular/compiler-cli": "^16.2.12",
+    "@angular/compiler-cli": "^22.3.2",
     "@angular/language-service": "^16.2.12",
     "@testing-library/angular": "^14.5.1",
     "@testing-library/jasmine-dom": "^1.3.3",
@@ -64,7 +64,7 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "2.1.0",
     "lint-staged": "^15.2.10",
-    "ng-packagr": "^16.2.3",
+    "ng-packagr": "^22.3.0",
     "prettier": "^3.3.3",
     "standard-version": "^9.5.0",
     "typescript": "~5.1.0"

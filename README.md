@@ -29,20 +29,7 @@ npm install angular-google-charts
 
 ### Setup (Angular 16+)
 
-**1. Bootstrap your app with providers:**
-
-```typescript
-// main.ts
-import { bootstrapApplication } from '@angular/platform-browser';
-import { provideGoogleCharts } from 'angular-google-charts';
-import { AppComponent } from './app.component';
-
-bootstrapApplication(AppComponent, {
-  providers: [provideGoogleCharts()]
-});
-```
-
-**2. Use components directly in your templates:**
+Import the components you need and use them in your templates. No providers are required:
 
 ```typescript
 // app.component.ts
@@ -86,7 +73,7 @@ export class AppComponent {
 
 ### Configuration
 
-Configure Google Charts options globally:
+To change the defaults, configure Google Charts globally with `provideGoogleCharts`:
 
 ```typescript
 // main.ts
@@ -410,7 +397,7 @@ To migrate to standalone components:
    import { GoogleChartsModule } from 'angular-google-charts';
 
    // After
-   import { GoogleChart, provideGoogleCharts } from 'angular-google-charts';
+   import { GoogleChart } from 'angular-google-charts';
    ```
 
 2. **Update bootstrap:**
@@ -420,9 +407,7 @@ To migrate to standalone components:
    platformBrowserDynamic().bootstrapModule(AppModule);
 
    // After
-   bootstrapApplication(AppComponent, {
-     providers: [provideGoogleCharts()]
-   });
+   bootstrapApplication(AppComponent);
    ```
 
 3. **Update components:**

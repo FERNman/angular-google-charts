@@ -1,7 +1,7 @@
 import { ChartType } from '../src/lib/types/chart-type';
 import { render, waitFor } from '@testing-library/angular';
 
-import { GoogleChart, ScriptLoaderService } from 'angular-google-charts';
+import { GoogleChart } from 'angular-google-charts';
 import { firstValueFrom } from 'rxjs';
 
 describe('GoogleChartComponent', () => {
@@ -15,8 +15,7 @@ describe('GoogleChartComponent', () => {
           ['Eat', 2],
           ['Sleep', 7]
         ]
-      },
-      providers: [ScriptLoaderService]
+      }
     });
 
     await firstValueFrom(fixture.componentInstance.ready);
@@ -34,8 +33,7 @@ describe('GoogleChartComponent', () => {
             ['Eat', 2],
             ['Sleep', 7]
           ]
-        },
-        providers: [ScriptLoaderService]
+        }
       })
     ).toBeRejectedWithError(
       '[GoogleChartComponent] Required input "type" is not set. Please set the type of the chart to create.'
@@ -48,8 +46,7 @@ describe('GoogleChartComponent', () => {
         componentInputs: {
           type: ChartType.PieChart,
           columns: ['Task', 'Hours per Day']
-        },
-        providers: [ScriptLoaderService]
+        }
       })
     ).toBeRejectedWithError(
       '[GoogleChartComponent] Required input "data" is not set. Please set the data for the chart to create.'
@@ -68,8 +65,7 @@ describe('GoogleChartComponent', () => {
           ['Eat', 2],
           ['Sleep', 7]
         ]
-      },
-      providers: [ScriptLoaderService]
+      }
     });
 
     await firstValueFrom(fixture.componentInstance.ready);

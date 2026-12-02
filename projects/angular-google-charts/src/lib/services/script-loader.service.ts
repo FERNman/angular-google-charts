@@ -9,6 +9,7 @@ import { GoogleChartsConfig, GOOGLE_CHARTS_LAZY_CONFIG } from '../types/google-c
 export class ScriptLoaderService {
   private readonly scriptSource = 'https://www.gstatic.com/charts/loader.js';
   private readonly scriptLoadSubject = new Subject<void>();
+  private isLoadingScript = false;
 
   constructor(
     private zone: NgZone,
@@ -79,28 +80,27 @@ export class ScriptLoaderService {
   private loadScript(): Observable<void> {
     if (this.isGoogleChartsAvailable()) {
       return of(undefined);
-    } else if (!this.isLoadingGoogleCharts()) {
-      const script = this.createGoogleChartsScript();
-      script.onload = () => {
+    } else if (!this.isLoadingScript) {
+      this.isLoadingScript = true;
+
+      // The script might already be on the page, e.g. added in `index.html` or by another app
+      const script = this.getGoogleChartsScript() ?? this.createGoogleChartsScript();
+      script.addEventListener('load', () => {
         this.zone.run(() => {
           this.scriptLoadSubject.next();
           this.scriptLoadSubject.complete();
         });
-      };
+      });
 
-      script.onerror = () => {
+      script.addEventListener('error', () => {
         this.zone.run(() => {
           console.error('Failed to load the google charts script!');
           this.scriptLoadSubject.error(new Error('Failed to load the google charts script!'));
         });
-      };
+      });
     }
 
     return this.scriptLoadSubject.asObservable();
-  }
-
-  private isLoadingGoogleCharts() {
-    return this.getGoogleChartsScript() != null;
   }
 
   private getGoogleChartsScript(): HTMLScriptElement | undefined {

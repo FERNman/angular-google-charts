@@ -12,19 +12,16 @@ jobs:
   test-and-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: '18.10'
+          node-version: '22'
           cache: 'npm'
       - run: npm ci
       - run: npm run build
+      - name: Build playground
+        run: npx ng build playground && npx ng build playground --configuration legacy
       - name: Run lint
         run: npm run lint
       - name: Run tests
         run: npm run test -- --no-watch --no-progress --browsers=ChromeHeadless
-      - name: Upload test results
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-results
-          path: test-results

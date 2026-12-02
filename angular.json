@@ -17,7 +17,6 @@
           },
           "configurations": {
             "production": {
-              "project": "projects/angular-google-charts/ng-package.prod.json",
               "tsConfig": "projects/angular-google-charts/tsconfig.lib.prod.json"
             }
           }
@@ -53,7 +52,7 @@
             "aot": true,
             "outputPath": "dist/playground",
             "index": "projects/playground/src/index.html",
-            "polyfills": "projects/playground/src/polyfills.ts",
+            "polyfills": ["zone.js"],
             "main": "projects/playground/src/main.standalone.ts",
             "tsConfig": "projects/playground/tsconfig.standalone.json",
             "assets": ["projects/playground/src/favicon.ico", "projects/playground/src/assets"],

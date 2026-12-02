@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, inject } from '@angular/core';
 import {
   ChartBase,
   ChartEditorComponent,
@@ -62,6 +62,8 @@ export class TestComponent {
     ]
   };
 
+  private readonly scriptLoaderService = inject(ScriptLoaderService);
+
   public readonly formatters$: Observable<Formatter[]> = this.scriptLoaderService.loadChartPackages().pipe(
     share(),
     map(() => [
@@ -72,10 +74,7 @@ export class TestComponent {
   @ViewChild(ChartEditorComponent)
   public readonly editor!: ChartEditorComponent;
 
-  constructor(
-    private location: Location,
-    private scriptLoaderService: ScriptLoaderService
-  ) {}
+  constructor(private location: Location) {}
 
   public edit(chart: ChartBase) {
     this.editor

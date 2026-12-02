@@ -4,12 +4,6 @@ import { firstValueFrom } from 'rxjs';
 import { ScriptLoaderService } from 'angular-google-charts';
 
 describe('ScriptLoaderService', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [ScriptLoaderService]
-    });
-  });
-
   const loadChartPackages = (...packages: string[]) => {
     const service = TestBed.inject(ScriptLoaderService);
     return firstValueFrom(service.loadChartPackages(...packages));

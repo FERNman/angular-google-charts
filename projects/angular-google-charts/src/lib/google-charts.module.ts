@@ -5,7 +5,6 @@ import { ChartWrapperComponent } from './components/chart-wrapper/chart-wrapper.
 import { ControlWrapperComponent } from './components/control-wrapper/control-wrapper.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { GoogleChartComponent } from './components/google-chart/google-chart.component';
-import { ScriptLoaderService } from './services/script-loader.service';
 import { GoogleChartsConfig, GOOGLE_CHARTS_CONFIG } from './types/google-charts-config';
 
 @NgModule({
@@ -16,7 +15,6 @@ import { GoogleChartsConfig, GOOGLE_CHARTS_CONFIG } from './types/google-charts-
     ControlWrapperComponent,
     ChartEditorComponent
   ],
-  providers: [ScriptLoaderService],
   exports: [
     GoogleChartComponent,
     ChartWrapperComponent,

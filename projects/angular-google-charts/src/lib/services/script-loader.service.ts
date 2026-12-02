@@ -5,7 +5,7 @@ import { map, mergeMap, switchMap } from 'rxjs/operators';
 import { getDefaultConfig } from '../helpers/get-default-config';
 import { GoogleChartsConfig, GOOGLE_CHARTS_LAZY_CONFIG } from '../types/google-charts-config';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ScriptLoaderService {
   private readonly scriptSource = 'https://www.gstatic.com/charts/loader.js';
   private readonly scriptLoadSubject = new Subject<void>();

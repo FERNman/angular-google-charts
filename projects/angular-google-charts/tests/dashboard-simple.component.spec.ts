@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { render, waitFor } from '@testing-library/angular';
 
-import { Column, ControlWrapper, Dashboard, GoogleChart, Row, ScriptLoaderService } from 'angular-google-charts';
+import { Column, ControlWrapper, Dashboard, GoogleChart, Row } from 'angular-google-charts';
 
 const DASHBOARD_TIMEOUT = 20000;
 
@@ -63,9 +63,7 @@ describe('SimpleDashboardComponent', () => {
   });
 
   it('should render a simple dashboard and emit ready', async () => {
-    const { container, fixture } = await render(SimpleDashboardTestHostComponent, {
-      providers: [ScriptLoaderService]
-    });
+    const { container, fixture } = await render(SimpleDashboardTestHostComponent);
 
     await waitForSimpleDashboardReady(fixture.componentInstance);
 
@@ -92,8 +90,7 @@ describe('SimpleDashboardComponent', () => {
       componentInputs: {
         dashboardColumns: ['Category', 'Value'],
         dashboardData: initialData
-      },
-      providers: [ScriptLoaderService]
+      }
     });
 
     await waitForSimpleDashboardReady(fixture.componentInstance);

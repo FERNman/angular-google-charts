@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { render, waitFor } from '@testing-library/angular';
 
-import { Column, ControlWrapper, Dashboard, GoogleChart, Row, ScriptLoaderService } from 'angular-google-charts';
+import { Column, ControlWrapper, Dashboard, GoogleChart, Row } from 'angular-google-charts';
 
 const DASHBOARD_TIMEOUT = 20000;
 
@@ -90,9 +90,7 @@ describe('AdvancedDashboardComponent', () => {
   });
 
   it('should render an advanced dashboard with multi-chart bindings', async () => {
-    const { container, fixture } = await render(AdvancedDashboardTestHostComponent, {
-      providers: [ScriptLoaderService]
-    });
+    const { container, fixture } = await render(AdvancedDashboardTestHostComponent);
 
     await waitForAdvancedDashboardReady(fixture.componentInstance);
 
@@ -130,8 +128,7 @@ describe('AdvancedDashboardComponent', () => {
         },
         salesChartView: { columns: [0, 2] },
         regionChartView: { columns: [1, 2] }
-      },
-      providers: [ScriptLoaderService]
+      }
     });
 
     await waitForAdvancedDashboardReady(fixture.componentInstance);

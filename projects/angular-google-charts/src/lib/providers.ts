@@ -1,9 +1,10 @@
 import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core';
-import { ScriptLoaderService } from './services/script-loader.service';
 import { GoogleChartsConfig, GOOGLE_CHARTS_CONFIG } from './types/google-charts-config';
 
 /**
- * Provides the necessary services for using Google Charts standalone components.
+ * Configures Google Charts for the whole application.
+ *
+ * Optional: the components work without it, using the default configuration.
  *
  * @param config Optional configuration for Google Charts
  * @returns Environment providers for Google Charts
@@ -21,5 +22,5 @@ import { GoogleChartsConfig, GOOGLE_CHARTS_CONFIG } from './types/google-charts-
  * ```
  */
 export function provideGoogleCharts(config: GoogleChartsConfig = {}): EnvironmentProviders {
-  return makeEnvironmentProviders([ScriptLoaderService, { provide: GOOGLE_CHARTS_CONFIG, useValue: config }]);
+  return makeEnvironmentProviders([{ provide: GOOGLE_CHARTS_CONFIG, useValue: config }]);
 }

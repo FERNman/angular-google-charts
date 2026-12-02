@@ -14,7 +14,8 @@ import { map, share } from 'rxjs/operators';
 @Component({
   selector: 'app-test',
   templateUrl: './test.component.html',
-  styles: ['.inline > * { display: inline-block; vertical-align: top; }']
+  styles: ['.inline > * { display: inline-block; vertical-align: top; }'],
+  standalone: false
 })
 export class TestComponent {
   public chart = {

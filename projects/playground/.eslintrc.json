@@ -21,7 +21,9 @@
             "style": "kebab-case"
           }
         ],
-        "@angular-eslint/no-host-metadata-property": "off"
+        "@angular-eslint/no-host-metadata-property": "off",
+        // The legacy entry deliberately uses NgModules to cover that setup
+        "@angular-eslint/prefer-standalone": "off"
       }
     },
     {

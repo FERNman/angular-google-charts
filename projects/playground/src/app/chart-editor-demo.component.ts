@@ -3,7 +3,6 @@ import { ChartEditorComponent, GoogleChartComponent } from 'angular-google-chart
 
 @Component({
   selector: 'app-chart-editor-demo',
-  standalone: true,
   imports: [ChartEditorComponent, GoogleChartComponent],
   template: `
     <h2>Chart Editor Demo</h2>

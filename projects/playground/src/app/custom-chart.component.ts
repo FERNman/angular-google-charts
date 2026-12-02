@@ -3,7 +3,6 @@ import { ScriptLoaderService } from 'angular-google-charts';
 
 @Component({
   selector: 'app-custom-chart',
-  standalone: true,
   template: `
     <h2>Custom Chart Implementation</h2>
     <div #chartContainer></div>

@@ -3,7 +3,6 @@ import { ControlWrapperComponent, DashboardComponent, GoogleChartComponent } fro
 
 @Component({
   selector: 'app-sales-dashboard',
-  standalone: true,
   imports: [DashboardComponent, ControlWrapperComponent, GoogleChartComponent],
   template: `
     <h2>Sales Dashboard</h2>

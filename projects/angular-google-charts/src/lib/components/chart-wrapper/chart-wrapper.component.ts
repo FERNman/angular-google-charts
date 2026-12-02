@@ -22,7 +22,6 @@ import { ChartBase } from '../chart-base/chart-base.component';
 
 @Component({
   selector: 'chart-wrapper',
-  standalone: true,
   template: '',
   styles: [':host { width: fit-content; display: block; }'],
   host: { class: 'chart-wrapper' },

@@ -17,7 +17,6 @@ async function waitForSimpleDashboardReady(host: SimpleDashboardTestHostComponen
 }
 
 @Component({
-  standalone: true,
   imports: [DashboardComponent, ControlWrapperComponent, GoogleChartComponent],
   template: `
     <dashboard

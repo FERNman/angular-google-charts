@@ -14,7 +14,8 @@ import {
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
-  styles: [':host > *:not(h1) { display: inline-block !important; }']
+  styles: [':host > *:not(h1) { display: inline-block !important; }'],
+  standalone: false
 })
 export class MainComponent implements OnInit {
   public charts: {

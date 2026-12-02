@@ -4,7 +4,6 @@ import { ChartReadyEvent, ChartSelectionChangedEvent, GoogleChartComponent } fro
 
 @Component({
   selector: 'app-events-demo',
-  standalone: true,
   imports: [GoogleChartComponent, CommonModule],
   template: `
     <h2>Chart Events Demo</h2>

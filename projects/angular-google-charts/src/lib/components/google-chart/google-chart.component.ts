@@ -42,7 +42,7 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
    * The type of the chart to create.
    */
   @Input()
-  public type!: ChartType;
+  public type!: ChartType | `${ChartType}`;
 
   /**
    * Data used to initialize the table.

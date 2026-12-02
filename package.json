@@ -6,7 +6,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve playground -o",
-    "build": "ng build angular-google-charts --configuration production",
+    "build": "ng build angular-google-charts --configuration production && node -e \"for (const f of ['README.md', 'LICENSE.md']) require('fs').copyFileSync(f, 'dist/angular-google-charts/' + f)\"",
     "test": "ng test",
     "lint": "ng lint",
     "format": "prettier --write .",

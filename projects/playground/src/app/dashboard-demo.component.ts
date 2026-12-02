@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { Dashboard, ControlWrapper, GoogleChart } from 'angular-google-charts';
+import { ControlWrapperComponent, DashboardComponent, GoogleChartComponent } from 'angular-google-charts';
 
 @Component({
   selector: 'app-dashboard-demo',
   standalone: true,
-  imports: [Dashboard, ControlWrapper, GoogleChart],
+  imports: [DashboardComponent, ControlWrapperComponent, GoogleChartComponent],
   template: `
     <h2>Interactive Dashboard Demo</h2>
     <dashboard [columns]="dashboardColumns" [data]="dashboardData">

@@ -1,10 +1,10 @@
 import { Component, ViewChild } from '@angular/core';
-import { ChartEditor, GoogleChart } from 'angular-google-charts';
+import { ChartEditorComponent, GoogleChartComponent } from 'angular-google-charts';
 
 @Component({
   selector: 'app-chart-editor-demo',
   standalone: true,
-  imports: [ChartEditor, GoogleChart],
+  imports: [ChartEditorComponent, GoogleChartComponent],
   template: `
     <h2>Chart Editor Demo</h2>
     <chart-editor></chart-editor>
@@ -37,8 +37,8 @@ import { ChartEditor, GoogleChart } from 'angular-google-charts';
   ]
 })
 export class ChartEditorDemoComponent {
-  @ViewChild(ChartEditor) editor!: ChartEditor;
-  @ViewChild('myChart') chart!: GoogleChart;
+  @ViewChild(ChartEditorComponent) editor!: ChartEditorComponent;
+  @ViewChild('myChart') chart!: GoogleChartComponent;
 
   readonly chartType = 'PieChart';
   chartColumns = ['Category', 'Value'];

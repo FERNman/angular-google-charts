@@ -10,17 +10,6 @@ describe('ScriptLoaderService', () => {
     return firstValueFrom(service.loadChartPackages(...packages));
   };
 
-  afterEach(() => {
-    const scripts = document.querySelectorAll('script[src*="gstatic.com/charts"]');
-    scripts.forEach(script => script.remove());
-
-    if (typeof window !== 'undefined') {
-      delete (window as any).google;
-    }
-
-    TestBed.resetTestingModule();
-  });
-
   it('should load corechart package successfully', async () => {
     await loadChartPackages('corechart');
     // Verify that corechart package is loaded by checking for visualization components

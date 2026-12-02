@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, inject } from '@angular/core';
+import { Component, OnInit, inject, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   ChartErrorEvent,
@@ -47,8 +47,7 @@ export class MainComponent implements OnInit {
     }
   };
 
-  @ViewChild('chart', { static: true })
-  public chart!: GoogleChartComponent;
+  public readonly chart = viewChild.required<GoogleChartComponent>('chart');
 
   constructor() {
     this.charts.push({
@@ -317,7 +316,7 @@ export class MainComponent implements OnInit {
   }
 
   public ngOnInit() {
-    console.log(this.chart);
+    console.log(this.chart());
   }
 
   public changeChart() {

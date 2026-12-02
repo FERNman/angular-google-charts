@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, ViewChild, inject } from '@angular/core';
+import { Component, inject, viewChild } from '@angular/core';
 import {
   ChartBase,
   ChartEditorComponent,
@@ -74,11 +74,10 @@ export class TestComponent {
     ])
   );
 
-  @ViewChild(ChartEditorComponent)
-  public readonly editor!: ChartEditorComponent;
+  public readonly editor = viewChild.required(ChartEditorComponent);
 
   public edit(chart: ChartBase) {
-    this.editor
+    this.editor()
       .editChart(chart)
       .afterClosed()
       .subscribe(result => {

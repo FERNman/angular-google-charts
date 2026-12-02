@@ -3,14 +3,13 @@ import {
   Component,
   DestroyRef,
   ElementRef,
-  EventEmitter,
   inject,
-  Input,
   OnChanges,
   OnDestroy,
   OnInit,
-  Output,
-  SimpleChanges
+  SimpleChanges,
+  output,
+  input
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReplaySubject } from 'rxjs';
@@ -40,17 +39,13 @@ export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit, OnDe
    * The `container` and `containerId` will be overwritten by this component to allow
    * rendering the chart into the components' template.
    */
-  @Input()
-  public specs?: google.visualization.ChartSpecs;
+  public readonly specs = input<google.visualization.ChartSpecs>();
 
-  @Output()
-  public error = new EventEmitter<ChartErrorEvent>();
+  public readonly error = output<ChartErrorEvent>();
 
-  @Output()
-  public ready = new EventEmitter<ChartReadyEvent>();
+  public readonly ready = output<ChartReadyEvent>();
 
-  @Output()
-  public select = new EventEmitter<ChartSelectionChangedEvent>();
+  public readonly select = output<ChartSelectionChangedEvent>();
 
   private wrapper: google.visualization.ChartWrapper | undefined;
   private wrapperReadySubject = new ReplaySubject<google.visualization.ChartWrapper>(1);
@@ -84,11 +79,7 @@ export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit, OnDe
       .loadChartPackages()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
-        if (!this.specs) {
-          this.specs = {} as google.visualization.ChartSpecs;
-        }
-
-        const { containerId: _, container: __, ...specs } = this.specs;
+        const { containerId: _, container: __, ...specs } = this.specs() ?? ({} as google.visualization.ChartSpecs);
 
         // Only ever create the wrapper once to allow animations to happen if something changes.
         this.wrapper = new google.visualization.ChartWrapper({
@@ -122,23 +113,21 @@ export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit, OnDe
   }
 
   private updateChart() {
-    if (!this.specs) {
-      // When creating the wrapper with empty specs, the google charts library will show an error
-      // If we don't do this, a javascript error will be thrown, which is not as visible to the user
-      this.specs = {} as google.visualization.ChartSpecs;
-    }
+    // When creating the wrapper with empty specs, the google charts library will show an error
+    // If we don't do this, a javascript error will be thrown, which is not as visible to the user
+    const specs = this.specs() ?? ({} as google.visualization.ChartSpecs);
 
     // The typing here are not correct. These methods accept `undefined` as well.
     // That's why we have to cast to `any`
 
     if (this.wrapper) {
-      this.wrapper.setChartType(this.specs.chartType);
-      this.wrapper.setDataTable(this.specs.dataTable as any);
-      this.wrapper.setDataSourceUrl(this.specs.dataSourceUrl as any);
-      this.wrapper.setQuery(this.specs.query as any);
-      this.wrapper.setOptions(this.specs.options as any);
-      this.wrapper.setRefreshInterval(this.specs.refreshInterval as any);
-      this.wrapper.setView(this.specs.view);
+      this.wrapper.setChartType(specs.chartType);
+      this.wrapper.setDataTable(specs.dataTable as any);
+      this.wrapper.setDataSourceUrl(specs.dataSourceUrl as any);
+      this.wrapper.setQuery(specs.query as any);
+      this.wrapper.setOptions(specs.options as any);
+      this.wrapper.setRefreshInterval(specs.refreshInterval as any);
+      this.wrapper.setView(specs.view);
     }
   }
 

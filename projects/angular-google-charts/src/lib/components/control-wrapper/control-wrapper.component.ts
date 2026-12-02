@@ -2,15 +2,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  EventEmitter,
   HostBinding,
   inject,
-  Input,
   OnChanges,
   OnDestroy,
   OnInit,
-  Output,
-  SimpleChanges
+  SimpleChanges,
+  input,
+  output
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReplaySubject } from 'rxjs';
@@ -32,8 +31,7 @@ export class ControlWrapperComponent implements OnInit, OnChanges, OnDestroy {
   /**
    * Charts controlled by this control wrapper. Can be a single chart or an array of charts.
    */
-  @Input()
-  public for!: ChartBase | ChartBase[];
+  public readonly for = input.required<ChartBase | ChartBase[]>();
 
   /**
    * The class name of the control.
@@ -45,8 +43,7 @@ export class ControlWrapperComponent implements OnInit, OnChanges, OnDestroy {
    * <control-wrapper type="CategoryFilter"></control-wrapper>
    * ```
    */
-  @Input()
-  public type!: FilterType | `${FilterType}`;
+  public readonly type = input.required<FilterType | `${FilterType}`>();
 
   /**
    * An object describing the options for the control.
@@ -58,8 +55,7 @@ export class ControlWrapperComponent implements OnInit, OnChanges, OnDestroy {
    * <control-wrapper [options]="{'filterColumnLabel': 'Age', 'minValue': 10, 'maxValue': 80}"></control-wrapper>
    * ```
    */
-  @Input()
-  public options?: object;
+  public readonly options = input<object>();
 
   /**
    * An object describing the state of the control.
@@ -75,14 +71,12 @@ export class ControlWrapperComponent implements OnInit, OnChanges, OnDestroy {
    * <control-wrapper [state]="{'lowValue': 20, 'highValue': 50}"></control-wrapper>
    * ```
    */
-  @Input()
-  public state?: object;
+  public readonly state = input<object>();
 
   /**
    * Emits when an error occurs when attempting to render the control.
    */
-  @Output()
-  public error = new EventEmitter<ChartErrorEvent>();
+  public readonly error = output<ChartErrorEvent>();
 
   /**
    * The control is ready to accept user interaction and for external method calls.
@@ -90,8 +84,7 @@ export class ControlWrapperComponent implements OnInit, OnChanges, OnDestroy {
    * Alternatively, you can listen for a ready event on the dashboard holding the control
    * and call control methods only after the event was fired.
    */
-  @Output()
-  public ready = new EventEmitter<ChartReadyEvent>();
+  public readonly ready = output<ChartReadyEvent>();
 
   /**
    * Emits when the user interacts with the control, affecting its state.
@@ -99,8 +92,7 @@ export class ControlWrapperComponent implements OnInit, OnChanges, OnDestroy {
    *
    * To retrieve an updated control state after the event fired, call `ControlWrapper.getState()`.
    */
-  @Output()
-  public stateChange = new EventEmitter<unknown>();
+  public readonly stateChange = output<unknown>();
 
   /**
    * A generated id assigned to this components DOM element.
@@ -142,15 +134,15 @@ export class ControlWrapperComponent implements OnInit, OnChanges, OnDestroy {
     }
 
     if (changes['type']) {
-      this._controlWrapper.setControlType(this.type);
+      this._controlWrapper.setControlType(this.type());
     }
 
     if (changes['options']) {
-      this._controlWrapper.setOptions(this.options || {});
+      this._controlWrapper.setOptions(this.options() || {});
     }
 
     if (changes['state']) {
-      this._controlWrapper.setState(this.state || {});
+      this._controlWrapper.setState(this.state() || {});
     }
   }
 
@@ -163,9 +155,9 @@ export class ControlWrapperComponent implements OnInit, OnChanges, OnDestroy {
   private createControlWrapper() {
     this._controlWrapper = new google.visualization.ControlWrapper({
       containerId: this.id,
-      controlType: this.type,
-      state: this.state,
-      options: this.options
+      controlType: this.type(),
+      state: this.state(),
+      options: this.options()
     });
 
     this.addEventListeners();

@@ -20,6 +20,8 @@ We always aim to support the current Angular LTS versions.
 | >= 16.0.0 < 21.0.0 | 16.1.x          | ❌ Not Maintained | ✅ Available (16.1.x) |
 | >= 12.0.0 < 16.0.0 | 12.0.x          | ❌ Not Maintained | ❌ Not Available      |
 
+Upgrading from 16.x? See [what changed in 21.x](#upgrading-from-16x).
+
 ---
 
 ## Quick Start (Standalone Components) 🚀
@@ -201,8 +203,8 @@ All chart events are supported:
       (ready)="onChartReady($event)"
       (select)="onChartSelect($event)"
       (error)="onChartError($event)"
-      (mouseover)="onMouseOver($event)"
-      (mouseleave)="onMouseLeave($event)"
+      (chartMouseOver)="onMouseOver($event)"
+      (chartMouseLeave)="onMouseLeave($event)"
     >
     </google-chart>
   `
@@ -382,6 +384,15 @@ async loadChart() {
   // Use the component dynamically
 }
 ```
+
+## Upgrading from 16.x
+
+- Angular 21 or 22 is required.
+- Import the components by their `*Component` names, e.g. `GoogleChartComponent` instead of `GoogleChart`. The old names still work, but are deprecated.
+- Inputs are signals. Templates don't change, but reading an input in code now needs a call, e.g. `chart.data()` instead of `chart.data`. Set inputs through templates or `componentRef.setInput()`.
+- Outputs are `OutputEmitterRef`s instead of `EventEmitter`s. `subscribe()` still works. For RxJS operators, use `outputToObservable(chart.ready)` from `@angular/core/rxjs-interop`.
+- `mouseover` and `mouseleave` on `<google-chart>` are now `chartMouseOver` and `chartMouseLeave`, as the old names also received the browser's native mouse events.
+- `type` is a required input on `<google-chart>` and `<control-wrapper>`, as is `for` on `<control-wrapper>`. Missing ones are now a compile error instead of a runtime error.
 
 ## Migration from NgModules
 

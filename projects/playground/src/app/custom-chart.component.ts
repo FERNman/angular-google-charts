@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, OnInit, inject } from '@angular/core';
+import { Component, ElementRef, OnInit, inject, viewChild } from '@angular/core';
 import { ScriptLoaderService } from 'angular-google-charts';
 
 @Component({
@@ -27,12 +27,11 @@ import { ScriptLoaderService } from 'angular-google-charts';
 export class CustomChartComponent implements OnInit {
   private loader = inject(ScriptLoaderService);
 
-  @ViewChild('chartContainer', { static: true })
-  container!: ElementRef;
+  readonly container = viewChild.required<ElementRef>('chartContainer');
 
   ngOnInit() {
     this.loader.loadChartPackages('corechart').subscribe(() => {
-      const chart = new google.visualization.PieChart(this.container.nativeElement);
+      const chart = new google.visualization.PieChart(this.container().nativeElement);
       chart.draw(this.createDataTable(), this.getOptions());
     });
   }

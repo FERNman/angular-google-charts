@@ -1,4 +1,4 @@
-import { EventEmitter } from '@angular/core';
+import { OutputEmitterRef } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ChartErrorEvent, ChartReadyEvent, ChartSelectionChangedEvent } from '../../types/events';
@@ -12,12 +12,12 @@ export interface ChartBase {
    *
    * Emits *after* the chart was drawn for the first time every time the chart gets redrawn.
    */
-  ready: EventEmitter<ChartReadyEvent>;
+  ready: OutputEmitterRef<ChartReadyEvent>;
 
   /**
    * Emits when an error occurs when attempting to render the chart.
    */
-  error: EventEmitter<ChartErrorEvent>;
+  error: OutputEmitterRef<ChartErrorEvent>;
 
   /**
    * Emits when the user clicks a bar or legend.
@@ -26,7 +26,7 @@ export interface ChartBase {
    * in the data table is selected; when a legend is selected,
    * the corresponding column in the data table is selected.
    */
-  select: EventEmitter<ChartSelectionChangedEvent>;
+  select: OutputEmitterRef<ChartSelectionChangedEvent>;
 
   /**
    * The drawn chart or `null`.

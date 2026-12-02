@@ -1,5 +1,4 @@
 import { Component, Input } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { render, waitFor } from '@testing-library/angular';
 
 import { Column, ControlWrapper, Dashboard, GoogleChart, Row } from 'angular-google-charts';
@@ -81,18 +80,6 @@ class AdvancedDashboardTestHostComponent {
 }
 
 describe('AdvancedDashboardComponent', () => {
-  afterEach(() => {
-    // Destroy the components while google charts is still available
-    TestBed.resetTestingModule();
-
-    const scripts = document.querySelectorAll('script[src*="gstatic.com/charts"]');
-    scripts.forEach(script => script.remove());
-
-    if (typeof window !== 'undefined') {
-      delete (window as any).google;
-    }
-  });
-
   it('should render an advanced dashboard with multi-chart bindings', async () => {
     const { container, fixture } = await render(AdvancedDashboardTestHostComponent);
 

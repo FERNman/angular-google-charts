@@ -10,16 +10,10 @@
     "test": "ng test",
     "lint": "ng lint",
     "format": "prettier --write .",
-    "release": "standard-version",
     "prepare": "husky"
   },
   "lint-staged": {
     "*.{json,html,ts,js,scss,css,yml,md}": "prettier --write"
-  },
-  "standard-version": {
-    "bumpFiles": "projects/angular-google-charts/package.json",
-    "packageFiles": "projects/angular-google-charts/package.json",
-    "releaseCommitMessageFormat": "chore: release {{currentTag}}"
   },
   "engines": {
     "npm": ">=11.0.0",
@@ -53,7 +47,6 @@
     "ng-packagr": "^21.2.7",
     "playwright": "^1.65.2",
     "prettier": "^3.3.3",
-    "standard-version": "^9.5.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^4.1.12"

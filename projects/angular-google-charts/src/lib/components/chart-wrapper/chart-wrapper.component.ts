@@ -22,7 +22,6 @@ import { ChartBase } from '../chart-base/chart-base.component';
 
 @Component({
   selector: 'chart-wrapper',
-  standalone: true,
   template: '',
   styles: [':host { width: fit-content; display: block; }'],
   host: { class: 'chart-wrapper' },
@@ -30,6 +29,9 @@ import { ChartBase } from '../chart-base/chart-base.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit, OnDestroy {
+  private element = inject(ElementRef);
+  private scriptLoaderService = inject(ScriptLoaderService);
+
   /**
    * Either a JSON object defining the chart, or a serialized string version of that object.
    * The format of this object is shown in the
@@ -54,11 +56,6 @@ export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit, OnDe
   private wrapperReadySubject = new ReplaySubject<google.visualization.ChartWrapper>(1);
   private initialized = false;
   private readonly destroyRef = inject(DestroyRef);
-
-  constructor(
-    private element: ElementRef,
-    private scriptLoaderService: ScriptLoaderService
-  ) {}
 
   public get chart(): google.visualization.ChartBase | null {
     return this.chartWrapper.getChart();
@@ -154,11 +151,9 @@ export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit, OnDe
   private registerChartEvents() {
     google.visualization.events.removeAllListeners(this.wrapper);
 
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     google.visualization.events.addListener(this.wrapper, 'ready', () => this.ready.emit({ chart: this.chart! }));
     google.visualization.events.addListener(this.wrapper, 'error', (error: ChartErrorEvent) => this.error.emit(error));
     google.visualization.events.addListener(this.wrapper, 'select', () => {
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       const selection = this.chart!.getSelection();
       this.select.emit({ selection });
     });

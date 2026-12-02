@@ -17,7 +17,6 @@ async function waitForAdvancedDashboardReady(host: AdvancedDashboardTestHostComp
 }
 
 @Component({
-  standalone: true,
   imports: [DashboardComponent, ControlWrapperComponent, GoogleChartComponent],
   template: `
     <dashboard [data]="salesData" [columns]="salesColumns" (ready)="dashboardReadyCount = dashboardReadyCount + 1">

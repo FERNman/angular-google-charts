@@ -4,17 +4,20 @@
 
 > A wrapper for the [Google Charts library](https://developers.google.com/chart/) written in Angular.
 
-## Highlights
+### Overview
 
-- ✅ **Angular 16-20 Compatible**: Full support for Angular versions 16 through 20
-- 🚀 **Standalone-First**: Small Bundle size with proper tree-shaking support
-- 💛 **Composable**: Write complicated dashboards using all the features provided by `google.charts`
+- ✅ **Angular 21-22 Compatible**: Full support for Angular versions 21 and 22
+- 🚀 **Standalone-First**: Tree-shake what you don't use
+- 💛 **Composable**: Simple charts all the way to complicated dashboards
 
 ### Package Version Compatibility
 
+We always aim to support the current Angular LTS versions.
+
 | Angular Version    | Library Version | Maintenance       | Standalone Components |
 | ------------------ | --------------- | ----------------- | --------------------- |
-| >= 16.0.0 < 21.0.0 | 16.1.x          | ✅ Active Support | ✅ Available (16.1.x) |
+| >= 21.0.0 < 23.0.0 | 21.x            | ✅ Active Support | ✅ Available          |
+| >= 16.0.0 < 21.0.0 | 16.1.x          | ❌ Not Maintained | ✅ Available (16.1.x) |
 | >= 12.0.0 < 16.0.0 | 12.0.x          | ❌ Not Maintained | ❌ Not Available      |
 
 ---
@@ -27,7 +30,7 @@
 npm install angular-google-charts
 ```
 
-### Setup (Angular 16+)
+### Setup (Angular 21+)
 
 Import the components you need and use them in your templates. No providers are required:
 
@@ -567,7 +570,7 @@ export class AppModule {}
 
 This project is provided under the [MIT license](https://github.com/FERNman/angular-google-charts/blob/master/LICENSE.md).
 
-## Contributing 🤝
+## Contributing
 
 We welcome contributions!
 
@@ -578,4 +581,4 @@ We welcome contributions!
 
 ---
 
-**⭐ Like this project? Give it a star on GitHub!**
+**Like this project? Give it a star on GitHub!**

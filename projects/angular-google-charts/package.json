@@ -24,8 +24,9 @@
     "email": "gabriel.sperrer@gmail.com"
   },
   "peerDependencies": {
-    "@angular/common": ">=16.0.0 <21.0.0",
-    "@angular/core": ">=16.0.0 <21.0.0"
+    "@angular/common": "^21.0.0 || ^22.0.0",
+    "@angular/core": "^21.0.0 || ^22.0.0",
+    "rxjs": "^7.4.0"
   },
   "dependencies": {
     "@types/google.visualization": "0.0.75",

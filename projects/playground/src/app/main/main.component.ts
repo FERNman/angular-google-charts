@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   ChartErrorEvent,
@@ -14,9 +14,12 @@ import {
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
-  styles: [':host > *:not(h1) { display: inline-block !important; }']
+  styles: [':host > *:not(h1) { display: inline-block !important; }'],
+  standalone: false
 })
 export class MainComponent implements OnInit {
+  private router = inject(Router);
+
   public charts: {
     title: string;
     type: ChartType;
@@ -47,7 +50,7 @@ export class MainComponent implements OnInit {
   @ViewChild('chart', { static: true })
   public chart!: GoogleChartComponent;
 
-  constructor(private router: Router) {
+  constructor() {
     this.charts.push({
       title: 'Pie Chart',
       type: ChartType.PieChart,

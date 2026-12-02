@@ -3,7 +3,6 @@ import { GoogleChartComponent } from 'angular-google-charts';
 
 @Component({
   selector: 'app-quick-start',
-  standalone: true,
   imports: [GoogleChartComponent],
   template: `
     <h1>My Dashboard</h1>

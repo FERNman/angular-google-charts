@@ -10,7 +10,6 @@ import {
   OnChanges,
   OnDestroy,
   OnInit,
-  Optional,
   Output,
   PLATFORM_ID,
   SimpleChanges
@@ -37,7 +36,6 @@ import { DashboardComponent } from '../dashboard/dashboard.component';
 
 @Component({
   selector: 'google-chart',
-  standalone: true,
   template: '',
   styles: [':host { width: fit-content; display: block; }'],
   host: { class: 'google-chart' },
@@ -45,6 +43,10 @@ import { DashboardComponent } from '../dashboard/dashboard.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDestroy {
+  private element = inject(ElementRef);
+  private scriptLoaderService = inject(ScriptLoaderService);
+  private dashboard = inject(DashboardComponent, { optional: true });
+
   /**
    * The type of the chart to create.
    */
@@ -155,12 +157,6 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
 
   private eventListeners = new Map<any, { eventName: string; callback: (...args: any[]) => void; handle: any }>();
 
-  constructor(
-    private element: ElementRef,
-    private scriptLoaderService: ScriptLoaderService,
-    @Optional() private dashboard?: DashboardComponent
-  ) {}
-
   public get chart() {
     return this.chartWrapper.getChart();
   }
@@ -229,7 +225,6 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
       let shouldRedraw = false;
       if (changes['data'] || changes['columns'] || changes['formatters']) {
         this.dataTable = createDataTable(this.data, this.columns, this.formatters);
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         this.wrapper?.setDataTable(this.dataTable!);
         shouldRedraw = true;
       }
@@ -355,7 +350,6 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
       });
       this.eventListeners.forEach(x => (x.handle = this.registerChartEvent(this.chart, x.eventName, x.callback)));
 
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       this.ready.emit({ chart: this.chart! });
     });
 

@@ -11,17 +11,16 @@ import { ChartEditorRef } from './chart-editor-ref';
 
 @Component({
   selector: 'chart-editor',
-  standalone: true,
   template: `<ng-content></ng-content>`,
   host: { class: 'chart-editor' },
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ChartEditorComponent implements OnInit {
+  private scriptLoaderService = inject(ScriptLoaderService);
+
   private editor: google.visualization.ChartEditor | undefined;
   private initializedSubject = new Subject<google.visualization.ChartEditor>();
   private readonly destroyRef = inject(DestroyRef);
-
-  constructor(private scriptLoaderService: ScriptLoaderService) {}
 
   /**
    * Emits as soon as the chart editor is fully initialized.

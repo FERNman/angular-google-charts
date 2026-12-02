@@ -1,5 +1,5 @@
 import { getTestBed, TestBed } from '@angular/core/testing';
-import { BrowserDynamicTestingModule, platformBrowserDynamicTesting } from '@angular/platform-browser-dynamic/testing';
+import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
 import JasmineDOM from '@testing-library/jasmine-dom';
 
 beforeAll(() => {
@@ -15,4 +15,4 @@ afterEach(() => {
   delete (window as any).google;
 });
 
-getTestBed().initTestEnvironment(BrowserDynamicTestingModule, platformBrowserDynamicTesting());
+getTestBed().initTestEnvironment(BrowserTestingModule, platformBrowserTesting());

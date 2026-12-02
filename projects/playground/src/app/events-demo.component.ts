@@ -1,11 +1,9 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ChartReadyEvent, ChartSelectionChangedEvent, GoogleChartComponent } from 'angular-google-charts';
 
 @Component({
   selector: 'app-events-demo',
-  standalone: true,
-  imports: [GoogleChartComponent, CommonModule],
+  imports: [GoogleChartComponent],
   template: `
     <h2>Chart Events Demo</h2>
     <google-chart
@@ -23,7 +21,9 @@ import { ChartReadyEvent, ChartSelectionChangedEvent, GoogleChartComponent } fro
     <div class="event-log">
       <h3>Event Log:</h3>
       <ul>
-        <li *ngFor="let event of events">{{ event }}</li>
+        @for (event of events; track $index) {
+          <li>{{ event }}</li>
+        }
       </ul>
     </div>
   `,

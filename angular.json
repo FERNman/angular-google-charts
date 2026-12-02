@@ -18,17 +18,17 @@
           "configurations": {
             "production": {
               "tsConfig": "projects/angular-google-charts/tsconfig.lib.prod.json"
-            }
+            },
+            "development": {}
           }
         },
         "test": {
-          "builder": "@angular/build:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "polyfills": ["zone.js", "zone.js/testing"],
             "tsConfig": "projects/angular-google-charts/tsconfig.spec.json",
-            "karmaConfig": "projects/angular-google-charts/karma.conf.js",
             "include": ["../tests/**/*.spec.ts"],
-            "main": "projects/angular-google-charts/tests/setup.ts"
+            "setupFiles": ["projects/angular-google-charts/tests/setup.ts"],
+            "browsers": ["chromiumHeadless"]
           }
         },
         "lint": {

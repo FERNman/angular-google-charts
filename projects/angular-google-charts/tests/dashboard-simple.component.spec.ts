@@ -1,12 +1,12 @@
 import { Component, Input } from '@angular/core';
-import { render, waitFor } from '@testing-library/angular';
-
 import { Column, ControlWrapperComponent, DashboardComponent, GoogleChartComponent, Row } from 'angular-google-charts';
+
+import { createFixture } from './create-fixture';
 
 const DASHBOARD_TIMEOUT = 20000;
 
 async function waitForSimpleDashboardReady(host: SimpleDashboardTestHostComponent): Promise<void> {
-  await waitFor(
+  await vi.waitFor(
     () => {
       if (host.dashboardReadyCount === 0 || host.chartReadyCount === 0) {
         throw new Error('The simple dashboard is not ready yet.');
@@ -53,11 +53,11 @@ class SimpleDashboardTestHostComponent {
 
 describe('SimpleDashboardComponent', () => {
   it('should render a simple dashboard and emit ready', async () => {
-    const { container, fixture } = await render(SimpleDashboardTestHostComponent);
+    const fixture = await createFixture(SimpleDashboardTestHostComponent);
 
     await waitForSimpleDashboardReady(fixture.componentInstance);
 
-    expect(container.querySelector('.google-chart svg')).toBeVisible();
+    await expect.element(fixture.nativeElement.querySelector('.google-chart svg')).toBeVisible();
   });
 
   it('should redraw a simple dashboard when shared data changes', async () => {
@@ -76,26 +76,21 @@ describe('SimpleDashboardComponent', () => {
       ['E', 33]
     ];
 
-    const { container, fixture, rerender } = await render(SimpleDashboardTestHostComponent, {
-      componentInputs: {
-        dashboardColumns: ['Category', 'Value'],
-        dashboardData: initialData
-      }
+    const fixture = await createFixture(SimpleDashboardTestHostComponent, {
+      dashboardColumns: ['Category', 'Value'],
+      dashboardData: initialData
     });
+    const container = fixture.nativeElement as HTMLElement;
 
     await waitForSimpleDashboardReady(fixture.componentInstance);
 
     const initialDashboardReadyCount = fixture.componentInstance.dashboardReadyCount;
     const initialChartMarkup = container.querySelector('.google-chart svg')?.outerHTML;
 
-    await rerender({
-      componentInputs: {
-        dashboardColumns: ['Category', 'Value'],
-        dashboardData: updatedData
-      }
-    });
+    fixture.componentRef.setInput('dashboardData', updatedData);
+    await fixture.whenStable();
 
-    await waitFor(
+    await vi.waitFor(
       () => {
         if (fixture.componentInstance.dashboardReadyCount <= initialDashboardReadyCount) {
           throw new Error('The simple dashboard has not emitted ready after data changes yet.');

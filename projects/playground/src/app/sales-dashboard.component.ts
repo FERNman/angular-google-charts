@@ -16,8 +16,8 @@ import { Dashboard, ControlWrapper, GoogleChart } from 'angular-google-charts';
       <control-wrapper [for]="salesChart" type="CategoryFilter" [options]="categoryFilterOptions"> </control-wrapper>
 
       <!-- Charts controlled by filters -->
-      <google-chart #salesChart type="LineChart"></google-chart>
-      <google-chart #regionChart type="GeoChart"></google-chart>
+      <google-chart #salesChart type="LineChart" [view]="salesChartView"></google-chart>
+      <google-chart #regionChart type="GeoChart" [view]="regionChartView"></google-chart>
     </dashboard>
   `,
   styles: [
@@ -35,16 +35,23 @@ import { Dashboard, ControlWrapper, GoogleChart } from 'angular-google-charts';
 })
 export class SalesDashboardComponent {
   salesData = [
-    ['Date', 'Region', 'Sales'],
-    [new Date(2024, 0, 1), 'North', 1000],
-    [new Date(2024, 0, 2), 'South', 1200],
-    [new Date(2024, 0, 3), 'East', 800],
-    [new Date(2024, 0, 4), 'West', 1500],
-    [new Date(2024, 0, 5), 'North', 1100],
-    [new Date(2024, 0, 6), 'South', 1300]
+    [new Date(2024, 0, 1), 'DE', 1000],
+    [new Date(2024, 0, 2), 'FR', 1200],
+    [new Date(2024, 0, 3), 'BR', 800],
+    [new Date(2024, 0, 4), 'JP', 1500],
+    [new Date(2024, 0, 5), 'DE', 1100],
+    [new Date(2024, 0, 6), 'FR', 1300]
   ];
 
   salesColumns = ['Date', 'Region', 'Sales'];
+
+  salesChartView = {
+    columns: [0, 2]
+  };
+
+  regionChartView = {
+    columns: [1, 2]
+  };
 
   dateFilterOptions = {
     filterColumnIndex: 0

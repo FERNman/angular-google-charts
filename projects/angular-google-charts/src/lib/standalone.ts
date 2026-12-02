@@ -1,5 +1,5 @@
 // Standalone component versions
-import { Component } from '@angular/core';
+import { Component, forwardRef } from '@angular/core';
 import { GoogleChartComponent } from './components/google-chart/google-chart.component';
 import { ChartWrapperComponent } from './components/chart-wrapper/chart-wrapper.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
@@ -13,7 +13,8 @@ import { ChartEditorComponent } from './components/chart-editor/chart-editor.com
   styles: [':host { width: fit-content; display: block; }'],
   host: { class: 'google-chart' },
   exportAs: 'googleChart',
-  standalone: true
+  standalone: true,
+  providers: [{ provide: GoogleChartComponent, useExisting: forwardRef(() => GoogleChart) }]
 })
 export class GoogleChart extends GoogleChartComponent {}
 
@@ -23,7 +24,8 @@ export class GoogleChart extends GoogleChartComponent {}
   styles: [':host { width: fit-content; display: block; }'],
   host: { class: 'chart-wrapper' },
   exportAs: 'chartWrapper',
-  standalone: true
+  standalone: true,
+  providers: [{ provide: ChartWrapperComponent, useExisting: forwardRef(() => ChartWrapper) }]
 })
 export class ChartWrapper extends ChartWrapperComponent {}
 
@@ -32,7 +34,8 @@ export class ChartWrapper extends ChartWrapperComponent {}
   template: '<ng-content></ng-content>',
   exportAs: 'dashboard',
   host: { class: 'dashboard' },
-  standalone: true
+  standalone: true,
+  providers: [{ provide: DashboardComponent, useExisting: forwardRef(() => Dashboard) }]
 })
 export class Dashboard extends DashboardComponent {}
 
@@ -41,7 +44,8 @@ export class Dashboard extends DashboardComponent {}
   template: '',
   host: { class: 'control-wrapper' },
   exportAs: 'controlWrapper',
-  standalone: true
+  standalone: true,
+  providers: [{ provide: ControlWrapperComponent, useExisting: forwardRef(() => ControlWrapper) }]
 })
 export class ControlWrapper extends ControlWrapperComponent {}
 
@@ -49,7 +53,8 @@ export class ControlWrapper extends ControlWrapperComponent {}
   selector: 'chart-editor',
   template: `<ng-content></ng-content>`,
   host: { class: 'chart-editor' },
-  standalone: true
+  standalone: true,
+  providers: [{ provide: ChartEditorComponent, useExisting: forwardRef(() => ChartEditor) }]
 })
 export class ChartEditor extends ChartEditorComponent {}
 

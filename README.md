@@ -574,6 +574,16 @@ This project is provided under the [MIT license](https://github.com/FERNman/angu
 
 We welcome contributions!
 
+### Running Tests
+
+The tests run with Vitest in headless Chromium. Install the browser once with `npx playwright install chromium`, then:
+
+```bash
+npm test                                   # run all tests
+npx ng test --watch=false                  # run once, without watch mode
+npx ng test --browsers chromium            # show the browser window, e.g. for debugging
+```
+
 ## Support
 
 - [Documentation](https://developers.google.com/chart/)

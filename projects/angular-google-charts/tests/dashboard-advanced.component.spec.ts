@@ -1,12 +1,12 @@
 import { Component, Input } from '@angular/core';
-import { render, waitFor } from '@testing-library/angular';
-
 import { Column, ControlWrapperComponent, DashboardComponent, GoogleChartComponent, Row } from 'angular-google-charts';
+
+import { createFixture } from './create-fixture';
 
 const DASHBOARD_TIMEOUT = 20000;
 
 async function waitForAdvancedDashboardReady(host: AdvancedDashboardTestHostComponent): Promise<void> {
-  await waitFor(
+  await vi.waitFor(
     () => {
       if (host.dashboardReadyCount === 0 || host.salesChartReadyCount === 0 || host.regionChartReadyCount === 0) {
         throw new Error('The advanced dashboard is not ready yet.');
@@ -80,11 +80,11 @@ class AdvancedDashboardTestHostComponent {
 
 describe('AdvancedDashboardComponent', () => {
   it('should render an advanced dashboard with multi-chart bindings', async () => {
-    const { container, fixture } = await render(AdvancedDashboardTestHostComponent);
+    const fixture = await createFixture(AdvancedDashboardTestHostComponent);
 
     await waitForAdvancedDashboardReady(fixture.componentInstance);
 
-    const chartHosts = Array.from(container.querySelectorAll('.google-chart'));
+    const chartHosts = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.google-chart'));
     expect(chartHosts.length).toBe(2);
     chartHosts.forEach(chartHost => expect(chartHost.childElementCount).toBeGreaterThan(0));
   });
@@ -107,39 +107,16 @@ describe('AdvancedDashboardComponent', () => {
       [new Date(2024, 0, 6), 'South', 1250]
     ];
 
-    const { fixture, rerender } = await render(AdvancedDashboardTestHostComponent, {
-      componentInputs: {
-        salesData: initialData,
-        salesColumns: ['Date', 'Region', 'Sales'],
-        dateFilterOptions: { filterColumnIndex: 0 },
-        categoryFilterOptions: {
-          filterColumnIndex: 1,
-          ui: { caption: 'Choose a region...' }
-        },
-        salesChartView: { columns: [0, 2] },
-        regionChartView: { columns: [1, 2] }
-      }
-    });
+    const fixture = await createFixture(AdvancedDashboardTestHostComponent, { salesData: initialData });
 
     await waitForAdvancedDashboardReady(fixture.componentInstance);
 
     const initialDashboardReadyCount = fixture.componentInstance.dashboardReadyCount;
 
-    await rerender({
-      componentInputs: {
-        salesData: updatedData,
-        salesColumns: ['Date', 'Region', 'Sales'],
-        dateFilterOptions: { filterColumnIndex: 0 },
-        categoryFilterOptions: {
-          filterColumnIndex: 1,
-          ui: { caption: 'Choose a region...' }
-        },
-        salesChartView: { columns: [0, 2] },
-        regionChartView: { columns: [1, 2] }
-      }
-    });
+    fixture.componentRef.setInput('salesData', updatedData);
+    await fixture.whenStable();
 
-    await waitFor(
+    await vi.waitFor(
       () => {
         if (fixture.componentInstance.dashboardReadyCount <= initialDashboardReadyCount) {
           throw new Error('The advanced dashboard has not emitted ready after data changes yet.');

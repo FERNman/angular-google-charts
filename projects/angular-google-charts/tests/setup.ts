@@ -1,12 +1,6 @@
-import { getTestBed, TestBed } from '@angular/core/testing';
-import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
-import JasmineDOM from '@testing-library/jasmine-dom';
+import { TestBed } from '@angular/core/testing';
 
-beforeAll(() => {
-  jasmine.addMatchers(JasmineDOM);
-});
-
-// Specs run in random order, so every spec starts without google charts loaded
+// Every spec starts without google charts loaded
 afterEach(() => {
   // Destroy the components first, their cleanup still uses google charts
   TestBed.resetTestingModule();
@@ -14,5 +8,3 @@ afterEach(() => {
   document.querySelectorAll('script[src*="gstatic.com/charts"]').forEach(script => script.remove());
   delete (window as any).google;
 });
-
-getTestBed().initTestEnvironment(BrowserTestingModule, platformBrowserTesting());

@@ -1,115 +1,64 @@
-import { ChartType } from '../src/lib/types/chart-type';
-import { Component, PLATFORM_ID, provideZonelessChangeDetection } from '@angular/core';
+import { Component, PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { render, waitFor } from '@testing-library/angular';
-
-import { GoogleChartComponent, Row, ScriptLoaderService } from 'angular-google-charts';
 import { firstValueFrom } from 'rxjs';
+
+import { ChartType, GoogleChartComponent, Row, ScriptLoaderService } from 'angular-google-charts';
+
+import { createFixture } from './create-fixture';
+
+const columns = ['Task', 'Hours per Day'];
+const data: Row[] = [
+  ['Work', 11],
+  ['Eat', 2],
+  ['Sleep', 7]
+];
 
 describe('GoogleChartComponent', () => {
   it('should render a chart', async () => {
-    const { container, fixture } = await render(GoogleChartComponent, {
-      componentInputs: {
-        type: ChartType.PieChart,
-        columns: ['Task', 'Hours per Day'],
-        data: [
-          ['Work', 11],
-          ['Eat', 2],
-          ['Sleep', 7]
-        ]
-      }
-    });
+    const fixture = await createFixture(GoogleChartComponent, { type: ChartType.PieChart, columns, data });
 
     await firstValueFrom(fixture.componentInstance.ready);
 
-    expect(container.querySelector('svg')).toBeVisible();
+    await expect.element(fixture.nativeElement.querySelector('svg')).toBeVisible();
   });
 
   it('should throw error when type is not provided', async () => {
-    await expectAsync(
-      render(GoogleChartComponent, {
-        componentInputs: {
-          columns: ['Task', 'Hours per Day'],
-          data: [
-            ['Work', 11],
-            ['Eat', 2],
-            ['Sleep', 7]
-          ]
-        }
-      })
-    ).toBeRejectedWithError(
+    await expect(createFixture(GoogleChartComponent, { columns, data })).rejects.toThrowError(
       '[GoogleChartComponent] Required input "type" is not set. Please set the type of the chart to create.'
     );
   });
 
   it('should throw error when data is not provided', async () => {
-    await expectAsync(
-      render(GoogleChartComponent, {
-        componentInputs: {
-          type: ChartType.PieChart,
-          columns: ['Task', 'Hours per Day']
-        }
-      })
-    ).toBeRejectedWithError(
+    await expect(createFixture(GoogleChartComponent, { type: ChartType.PieChart, columns })).rejects.toThrowError(
       '[GoogleChartComponent] Required input "data" is not set. Please set the data for the chart to create.'
     );
   });
 
   it('should update chart when data changes', async () => {
-    const columns = ['Task', 'Hours per Day'];
-
-    const { rerender, container, fixture } = await render(GoogleChartComponent, {
-      componentInputs: {
-        type: ChartType.PieChart,
-        columns,
-        data: [
-          ['Work', 11],
-          ['Eat', 2],
-          ['Sleep', 7]
-        ]
-      }
-    });
-
+    const fixture = await createFixture(GoogleChartComponent, { type: ChartType.PieChart, columns, data });
     await firstValueFrom(fixture.componentInstance.ready);
-    expect(container.querySelector('svg')).toBeVisible();
-
-    const initialSvg = container.querySelector('svg')?.outerHTML;
+    const initialSvg = fixture.nativeElement.querySelector('svg')?.outerHTML;
     expect(initialSvg).toBeDefined();
 
-    await rerender({
-      componentInputs: {
-        type: ChartType.PieChart,
-        columns,
-        data: [
-          ['Work', 10],
-          ['Eat', 3],
-          ['Sleep', 7]
-        ]
-      }
-    });
+    fixture.componentRef.setInput('data', [
+      ['Work', 10],
+      ['Eat', 3],
+      ['Sleep', 7]
+    ]);
+    await fixture.whenStable();
 
-    await waitFor(() => expect(container.querySelector('svg')?.outerHTML).not.toBe(initialSvg));
-
-    expect(container.querySelector('svg')).toBeVisible();
+    await vi.waitFor(() => expect(fixture.nativeElement.querySelector('svg')?.outerHTML).not.toBe(initialSvg));
+    await expect.element(fixture.nativeElement.querySelector('svg')).toBeVisible();
   });
 
   it('should remove listeners and clear the chart on destroy', async () => {
-    const { fixture } = await render(GoogleChartComponent, {
-      componentInputs: {
-        type: ChartType.PieChart,
-        columns: ['Task', 'Hours per Day'],
-        data: [
-          ['Work', 11],
-          ['Eat', 2]
-        ]
-      }
-    });
+    const fixture = await createFixture(GoogleChartComponent, { type: ChartType.PieChart, columns, data });
     await firstValueFrom(fixture.componentInstance.ready);
 
     const wrapper = fixture.componentInstance.chartWrapper;
     const chart = wrapper.getChart() as google.visualization.PieChart;
-    const removeAllListeners = spyOn(google.visualization.events, 'removeAllListeners').and.callThrough();
-    const clearChart = spyOn(chart, 'clearChart').and.callThrough();
+    const removeAllListeners = vi.spyOn(google.visualization.events, 'removeAllListeners');
+    const clearChart = vi.spyOn(chart, 'clearChart');
 
     fixture.destroy();
 
@@ -119,13 +68,7 @@ describe('GoogleChartComponent', () => {
   });
 
   it('should not create the chart when destroyed before google charts loaded', async () => {
-    const { fixture } = await render(GoogleChartComponent, {
-      componentInputs: {
-        type: ChartType.PieChart,
-        columns: ['Task', 'Hours per Day'],
-        data: [['Work', 11]]
-      }
-    });
+    const fixture = await createFixture(GoogleChartComponent, { type: ChartType.PieChart, columns, data });
 
     fixture.destroy();
     await firstValueFrom(TestBed.inject(ScriptLoaderService).loadChartPackages('corechart'));
@@ -134,57 +77,43 @@ describe('GoogleChartComponent', () => {
   });
 
   it('should neither load google charts nor listen for resizes during server-side rendering', async () => {
-    const addEventListener = spyOn(window, 'addEventListener').and.callThrough();
+    const addEventListener = vi.spyOn(window, 'addEventListener');
 
-    const { fixture } = await render(GoogleChartComponent, {
-      componentInputs: {
-        type: ChartType.PieChart,
-        columns: ['Task', 'Hours per Day'],
-        data: [['Work', 11]],
-        dynamicResize: true
-      },
-      providers: [{ provide: PLATFORM_ID, useValue: 'server' }]
-    });
+    const fixture = await createFixture(
+      GoogleChartComponent,
+      { type: ChartType.PieChart, columns, data, dynamicResize: true },
+      [{ provide: PLATFORM_ID, useValue: 'server' }]
+    );
 
-    expect(addEventListener).not.toHaveBeenCalledWith('resize', jasmine.anything(), jasmine.anything());
+    expect(addEventListener).not.toHaveBeenCalledWith('resize', expect.anything(), expect.anything());
     expect(() => fixture.componentInstance.chartWrapper).toThrowError(/before it was fully initialized/);
   });
 
   it('should redraw when its element is resized and dynamicResize is enabled', async () => {
     const settle = () => new Promise(resolve => setTimeout(resolve, 500));
-    const { fixture } = await render(GoogleChartComponent, {
-      componentInputs: {
-        type: ChartType.PieChart,
-        columns: ['Task', 'Hours per Day'],
-        data: [
-          ['Work', 11],
-          ['Eat', 2]
-        ],
-        dynamicResize: true
-      }
+    const fixture = await createFixture(GoogleChartComponent, {
+      type: ChartType.PieChart,
+      columns,
+      data,
+      dynamicResize: true
     });
     let draws = 0;
     fixture.componentInstance.ready.subscribe(() => draws++);
-    const waitForDraws = (count: number) =>
-      waitFor(() => {
-        if (draws < count) {
-          throw new Error(`Expected ${count} draws, got ${draws}`);
-        }
-      });
 
-    await waitForDraws(1);
+    await vi.waitFor(() => expect(draws).toBeGreaterThan(0));
     await settle();
     const drawsBeforeResize = draws;
 
     (fixture.nativeElement as HTMLElement).style.width = '300px';
-    await waitForDraws(drawsBeforeResize + 1);
+    await vi.waitFor(() => expect(draws).toBe(drawsBeforeResize + 1));
 
     // Redrawing changes the element's height, which must not trigger further redraws
     await settle();
     expect(draws).toBe(drawsBeforeResize + 1);
   });
 
-  it('should update its parent through outputs in a zoneless app', async () => {
+  // The tests run zoneless, so this only passes if outputs trigger change detection in the parent
+  it('should update its parent through outputs', async () => {
     @Component({
       imports: [GoogleChartComponent],
       template: `
@@ -192,23 +121,14 @@ describe('GoogleChartComponent', () => {
         <span>{{ readyCount }}</span>
       `
     })
-    class ZonelessHostComponent {
-      public data: Row[] = [
-        ['Work', 11],
-        ['Eat', 2]
-      ];
+    class HostComponent {
+      public data = data;
       public readyCount = 0;
     }
 
-    const { container } = await render(ZonelessHostComponent, {
-      providers: [provideZonelessChangeDetection()]
-    });
+    const fixture = await createFixture(HostComponent);
 
-    await waitFor(() => {
-      if (container.querySelector('span')?.textContent !== '1') {
-        throw new Error('The parent was not updated after the chart emitted ready');
-      }
-    });
+    await vi.waitFor(() => expect(fixture.nativeElement.querySelector('span')?.textContent).toBe('1'));
   });
 
   // TODO: Test changing the input properties dynamically and checking if the chart updates accordingly.

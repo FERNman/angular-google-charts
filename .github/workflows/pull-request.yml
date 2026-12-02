@@ -23,5 +23,7 @@ jobs:
         run: npx ng build playground && npx ng build playground --configuration legacy
       - name: Run lint
         run: npm run lint
+      - name: Install Chromium for the tests
+        run: npx playwright install --with-deps chromium
       - name: Run tests
-        run: npm run test -- --no-watch --no-progress --browsers=ChromeHeadless
+        run: npx ng test --watch=false --no-progress

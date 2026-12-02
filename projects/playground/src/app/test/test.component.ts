@@ -18,6 +18,8 @@ import { map, share } from 'rxjs/operators';
   standalone: false
 })
 export class TestComponent {
+  private location = inject(Location);
+
   public chart = {
     title: 'Test Chart',
     type: ChartType.BarChart,
@@ -74,8 +76,6 @@ export class TestComponent {
 
   @ViewChild(ChartEditorComponent)
   public readonly editor!: ChartEditorComponent;
-
-  constructor(private location: Location) {}
 
   public edit(chart: ChartBase) {
     this.editor

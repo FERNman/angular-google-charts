@@ -29,6 +29,9 @@ import { ChartBase } from '../chart-base/chart-base.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit, OnDestroy {
+  private element = inject(ElementRef);
+  private scriptLoaderService = inject(ScriptLoaderService);
+
   /**
    * Either a JSON object defining the chart, or a serialized string version of that object.
    * The format of this object is shown in the
@@ -53,11 +56,6 @@ export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit, OnDe
   private wrapperReadySubject = new ReplaySubject<google.visualization.ChartWrapper>(1);
   private initialized = false;
   private readonly destroyRef = inject(DestroyRef);
-
-  constructor(
-    private element: ElementRef,
-    private scriptLoaderService: ScriptLoaderService
-  ) {}
 
   public get chart(): google.visualization.ChartBase | null {
     return this.chartWrapper.getChart();

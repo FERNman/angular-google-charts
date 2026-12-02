@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Inject, Injectable, LOCALE_ID, NgZone, PLATFORM_ID } from '@angular/core';
+import { Injectable, LOCALE_ID, NgZone, PLATFORM_ID, inject } from '@angular/core';
 import { EMPTY, Observable, of, Subject } from 'rxjs';
 import { map, mergeMap, switchMap } from 'rxjs/operators';
 
@@ -8,16 +8,14 @@ import { GoogleChartsConfig, GOOGLE_CHARTS_LAZY_CONFIG } from '../types/google-c
 
 @Injectable({ providedIn: 'root' })
 export class ScriptLoaderService {
+  private zone = inject(NgZone);
+  private localeId = inject(LOCALE_ID);
+  private readonly config$ = inject<Observable<GoogleChartsConfig>>(GOOGLE_CHARTS_LAZY_CONFIG);
+  private readonly platformId = inject(PLATFORM_ID);
+
   private readonly scriptSource = 'https://www.gstatic.com/charts/loader.js';
   private readonly scriptLoadSubject = new Subject<void>();
   private isLoadingScript = false;
-
-  constructor(
-    private zone: NgZone,
-    @Inject(LOCALE_ID) private localeId: string,
-    @Inject(GOOGLE_CHARTS_LAZY_CONFIG) private readonly config$: Observable<GoogleChartsConfig>,
-    @Inject(PLATFORM_ID) private readonly platformId: object
-  ) {}
 
   /**
    * Checks whether `google.charts` is available.

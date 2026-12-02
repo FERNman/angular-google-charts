@@ -32,6 +32,9 @@ import { ControlWrapperComponent } from '../control-wrapper/control-wrapper.comp
   host: { class: 'dashboard' }
 })
 export class DashboardComponent implements OnInit, OnChanges, OnDestroy {
+  private element = inject(ElementRef);
+  private loaderService = inject(ScriptLoaderService);
+
   /**
    * Data used to initialize the table.
    *
@@ -82,11 +85,6 @@ export class DashboardComponent implements OnInit, OnChanges, OnDestroy {
   private dataTable?: google.visualization.DataTable;
   private initialized = false;
   private readonly destroyRef = inject(DestroyRef);
-
-  constructor(
-    private element: ElementRef,
-    private loaderService: ScriptLoaderService
-  ) {}
 
   public ngOnInit() {
     this.loaderService

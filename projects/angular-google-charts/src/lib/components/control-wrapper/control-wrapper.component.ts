@@ -27,6 +27,8 @@ import { ChartBase } from '../chart-base/chart-base.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ControlWrapperComponent implements OnInit, OnChanges, OnDestroy {
+  private loaderService = inject(ScriptLoaderService);
+
   /**
    * Charts controlled by this control wrapper. Can be a single chart or an array of charts.
    */
@@ -109,8 +111,6 @@ export class ControlWrapperComponent implements OnInit, OnChanges, OnDestroy {
   private _controlWrapper?: google.visualization.ControlWrapper;
   private wrapperReadySubject = new ReplaySubject<google.visualization.ControlWrapper>(1);
   private readonly destroyRef = inject(DestroyRef);
-
-  constructor(private loaderService: ScriptLoaderService) {}
 
   /**
    * Emits after the `ControlWrapper` was created.

@@ -10,7 +10,6 @@ import {
   OnChanges,
   OnDestroy,
   OnInit,
-  Optional,
   Output,
   PLATFORM_ID,
   SimpleChanges
@@ -44,6 +43,10 @@ import { DashboardComponent } from '../dashboard/dashboard.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDestroy {
+  private element = inject(ElementRef);
+  private scriptLoaderService = inject(ScriptLoaderService);
+  private dashboard = inject(DashboardComponent, { optional: true });
+
   /**
    * The type of the chart to create.
    */
@@ -153,12 +156,6 @@ export class GoogleChartComponent implements ChartBase, OnInit, OnChanges, OnDes
   private readonly platformId = inject(PLATFORM_ID);
 
   private eventListeners = new Map<any, { eventName: string; callback: (...args: any[]) => void; handle: any }>();
-
-  constructor(
-    private element: ElementRef,
-    private scriptLoaderService: ScriptLoaderService,
-    @Optional() private dashboard?: DashboardComponent
-  ) {}
 
   public get chart() {
     return this.chartWrapper.getChart();

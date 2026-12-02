@@ -54,7 +54,7 @@ import { GoogleChart, ChartReadyEvent, ChartSelectionChangedEvent } from 'angula
   ]
 })
 export class EventsDemoComponent {
-  chartType = 'PieChart';
+  readonly chartType = 'PieChart';
   chartData = [
     ['Apples', 30],
     ['Bananas', 25],

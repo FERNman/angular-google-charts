@@ -29,6 +29,6 @@ const ChartTypesToPackages = {
   [ChartType.WordTree]: 'wordtree'
 };
 
-export function getPackageForChart(type: ChartType): string {
+export function getPackageForChart(type: ChartType | `${ChartType}`): string {
   return ChartTypesToPackages[type];
 }

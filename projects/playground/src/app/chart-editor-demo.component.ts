@@ -40,7 +40,7 @@ export class ChartEditorDemoComponent {
   @ViewChild(ChartEditor) editor!: ChartEditor;
   @ViewChild('myChart') chart!: GoogleChart;
 
-  chartType = 'PieChart';
+  readonly chartType = 'PieChart';
   chartColumns = ['Category', 'Value'];
   chartData = [
     ['Red', 10],

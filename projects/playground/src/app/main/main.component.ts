@@ -7,7 +7,8 @@ import {
   ChartSelectionChangedEvent,
   ChartType,
   Column,
-  GoogleChartComponent
+  GoogleChartComponent,
+  Row
 } from 'angular-google-charts';
 
 @Component({
@@ -19,7 +20,7 @@ export class MainComponent implements OnInit {
   public charts: {
     title: string;
     type: ChartType;
-    data: unknown[][];
+    data: Row[];
     columns?: Column[];
     options?: Record<string, unknown>;
   }[] = [];

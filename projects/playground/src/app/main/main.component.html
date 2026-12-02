@@ -1,12 +1,12 @@
 <h1 style="font-family: Arial, Helvetica, sans-serif">Angular Google-Charts Demo</h1>
 <div *ngFor="let chart of charts">
   <google-chart
-    width="600"
+    [width]="600"
     [title]="chart.title"
     [type]="chart.type"
     [data]="chart.data"
     [columns]="chart.columns"
-    [options]="chart.options"
+    [options]="chart.options ?? {}"
     (ready)="onReady()"
     (select)="onSelect($event)"
     (error)="onError($event)"
@@ -18,7 +18,7 @@
 
 <google-chart
   #chart
-  width="600"
+  [width]="600"
   [title]="changingChart.title"
   [type]="changingChart.type"
   [data]="changingChart.data"

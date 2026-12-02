@@ -40,7 +40,7 @@ export class ControlWrapperComponent implements OnInit, OnChanges {
    * ```
    */
   @Input()
-  public type!: FilterType;
+  public type!: FilterType | `${FilterType}`;
 
   /**
    * An object describing the options for the control.

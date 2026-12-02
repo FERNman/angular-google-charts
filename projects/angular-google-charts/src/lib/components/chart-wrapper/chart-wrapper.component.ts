@@ -1,16 +1,21 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   EventEmitter,
+  inject,
   Input,
   OnChanges,
+  OnDestroy,
   OnInit,
   Output,
   SimpleChanges
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReplaySubject } from 'rxjs';
 
+import { destroyWrapper } from '../../helpers/destroy-wrapper';
 import { ScriptLoaderService } from '../../services/script-loader.service';
 import { ChartErrorEvent, ChartReadyEvent, ChartSelectionChangedEvent } from '../../types/events';
 import { ChartBase } from '../chart-base/chart-base.component';
@@ -23,7 +28,7 @@ import { ChartBase } from '../chart-base/chart-base.component';
   exportAs: 'chartWrapper',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit {
+export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit, OnDestroy {
   /**
    * Either a JSON object defining the chart, or a serialized string version of that object.
    * The format of this object is shown in the
@@ -47,6 +52,7 @@ export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit {
   private wrapper: google.visualization.ChartWrapper | undefined;
   private wrapperReadySubject = new ReplaySubject<google.visualization.ChartWrapper>(1);
   private initialized = false;
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor(
     private element: ElementRef,
@@ -76,25 +82,28 @@ export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit {
 
   public ngOnInit() {
     // We don't need to load any chart packages, the chart wrapper will handle this else for us
-    this.scriptLoaderService.loadChartPackages().subscribe(() => {
-      if (!this.specs) {
-        this.specs = {} as google.visualization.ChartSpecs;
-      }
+    this.scriptLoaderService
+      .loadChartPackages()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        if (!this.specs) {
+          this.specs = {} as google.visualization.ChartSpecs;
+        }
 
-      const { containerId: _, container: __, ...specs } = this.specs;
+        const { containerId: _, container: __, ...specs } = this.specs;
 
-      // Only ever create the wrapper once to allow animations to happen if something changes.
-      this.wrapper = new google.visualization.ChartWrapper({
-        ...specs,
-        container: this.element.nativeElement
+        // Only ever create the wrapper once to allow animations to happen if something changes.
+        this.wrapper = new google.visualization.ChartWrapper({
+          ...specs,
+          container: this.element.nativeElement
+        });
+        this.registerChartEvents();
+
+        this.wrapperReadySubject.next(this.wrapper);
+
+        this.drawChart();
+        this.initialized = true;
       });
-      this.registerChartEvents();
-
-      this.wrapperReadySubject.next(this.wrapper);
-
-      this.drawChart();
-      this.initialized = true;
-    });
   }
 
   public ngOnChanges(changes: SimpleChanges) {
@@ -105,6 +114,12 @@ export class ChartWrapperComponent implements ChartBase, OnChanges, OnInit {
     if (changes['specs']) {
       this.updateChart();
       this.drawChart();
+    }
+  }
+
+  public ngOnDestroy(): void {
+    if (this.wrapper) {
+      destroyWrapper(this.wrapper);
     }
   }
 

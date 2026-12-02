@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { render, waitFor } from '@testing-library/angular';
 
 import { Column, ControlWrapper, Dashboard, GoogleChart, Row } from 'angular-google-charts';
@@ -54,6 +55,9 @@ class SimpleDashboardTestHostComponent {
 
 describe('SimpleDashboardComponent', () => {
   afterEach(() => {
+    // Destroy the components while google charts is still available
+    TestBed.resetTestingModule();
+
     const scripts = document.querySelectorAll('script[src*="gstatic.com/charts"]');
     scripts.forEach(script => script.remove());
 

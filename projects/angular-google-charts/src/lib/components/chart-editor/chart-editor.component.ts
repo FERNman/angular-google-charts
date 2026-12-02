@@ -1,6 +1,7 @@
 /// <reference path="./chart-editor.ts" />
 
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject } from 'rxjs';
 
 import { ScriptLoaderService } from '../../services/script-loader.service';
@@ -17,6 +18,7 @@ import { ChartEditorRef } from './chart-editor-ref';
 export class ChartEditorComponent implements OnInit {
   private editor: google.visualization.ChartEditor | undefined;
   private initializedSubject = new Subject<google.visualization.ChartEditor>();
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor(private scriptLoaderService: ScriptLoaderService) {}
 
@@ -28,11 +30,14 @@ export class ChartEditorComponent implements OnInit {
   }
 
   public ngOnInit() {
-    this.scriptLoaderService.loadChartPackages('charteditor').subscribe(() => {
-      this.editor = new google.visualization.ChartEditor();
-      this.initializedSubject.next(this.editor);
-      this.initializedSubject.complete();
-    });
+    this.scriptLoaderService
+      .loadChartPackages('charteditor')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.editor = new google.visualization.ChartEditor();
+        this.initializedSubject.next(this.editor);
+        this.initializedSubject.complete();
+      });
   }
 
   /**

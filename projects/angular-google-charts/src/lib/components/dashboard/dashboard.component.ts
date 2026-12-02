@@ -2,15 +2,19 @@ import {
   ChangeDetectionStrategy,
   Component,
   ContentChildren,
+  DestroyRef,
   ElementRef,
   EventEmitter,
+  inject,
   Input,
   OnChanges,
+  OnDestroy,
   OnInit,
   Output,
   QueryList,
   SimpleChanges
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { combineLatest } from 'rxjs';
 
 import { createDataTable } from '../../helpers/create-data-table';
@@ -27,7 +31,7 @@ import { ControlWrapperComponent } from '../control-wrapper/control-wrapper.comp
   exportAs: 'dashboard',
   host: { class: 'dashboard' }
 })
-export class DashboardComponent implements OnInit, OnChanges {
+export class DashboardComponent implements OnInit, OnChanges, OnDestroy {
   /**
    * Data used to initialize the table.
    *
@@ -77,6 +81,7 @@ export class DashboardComponent implements OnInit, OnChanges {
   private dashboard?: google.visualization.Dashboard;
   private dataTable?: google.visualization.DataTable;
   private initialized = false;
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor(
     private element: ElementRef,
@@ -84,11 +89,14 @@ export class DashboardComponent implements OnInit, OnChanges {
   ) {}
 
   public ngOnInit() {
-    this.loaderService.loadChartPackages('controls').subscribe(() => {
-      this.dataTable = createDataTable(this.data, this.columns, this.formatters);
-      this.createDashboard();
-      this.initialized = true;
-    });
+    this.loaderService
+      .loadChartPackages('controls')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.dataTable = createDataTable(this.data, this.columns, this.formatters);
+        this.createDashboard();
+        this.initialized = true;
+      });
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -102,6 +110,12 @@ export class DashboardComponent implements OnInit, OnChanges {
       if (this.dataTable) {
         this.dashboard?.draw(this.dataTable);
       }
+    }
+  }
+
+  public ngOnDestroy(): void {
+    if (this.dashboard) {
+      google.visualization.events.removeAllListeners(this.dashboard);
     }
   }
 
@@ -124,18 +138,20 @@ export class DashboardComponent implements OnInit, OnChanges {
 
     // We have to wait for all chart wrappers and control wrappers to be initialized
     // before we can compose them together to create the dashboard
-    combineLatest([...controlWrappersReady$, ...chartsReady$]).subscribe(() => {
-      this.dashboard = new google.visualization.Dashboard(this.element.nativeElement);
-      this.initializeBindings();
-      this.registerEvents();
-      if (!this.dataTable) {
-        console.warn(
-          'No data table provided to the dashboard. Please provide a data table before drawing the dashboard.'
-        );
-      } else {
-        this.dashboard.draw(this.dataTable);
-      }
-    });
+    combineLatest([...controlWrappersReady$, ...chartsReady$])
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.dashboard = new google.visualization.Dashboard(this.element.nativeElement);
+        this.initializeBindings();
+        this.registerEvents();
+        if (!this.dataTable) {
+          console.warn(
+            'No data table provided to the dashboard. Please provide a data table before drawing the dashboard.'
+          );
+        } else {
+          this.dashboard.draw(this.dataTable);
+        }
+      });
   }
 
   private registerEvents(): void {

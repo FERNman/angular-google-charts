@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { CommonModule } from '@angular/common';
+
 import { QuickStartComponent } from './quick-start.component';
 import { DashboardDemoComponent } from './dashboard-demo.component';
 import { SalesDashboardComponent } from './sales-dashboard.component';
@@ -12,7 +12,6 @@ import { EventsDemoComponent } from './events-demo.component';
   selector: 'app-root',
   imports: [
     RouterOutlet,
-    CommonModule,
     QuickStartComponent,
     DashboardDemoComponent,
     SalesDashboardComponent,
@@ -28,20 +27,34 @@ import { EventsDemoComponent } from './events-demo.component';
       </header>
 
       <nav>
-        <button *ngFor="let demo of demos; let i = index" [class.active]="currentDemo === i" (click)="currentDemo = i">
-          {{ demo.title }}
-        </button>
+        @for (demo of demos; track demo; let i = $index) {
+          <button [class.active]="currentDemo === i" (click)="currentDemo = i">
+            {{ demo.title }}
+          </button>
+        }
       </nav>
 
       <main>
-        <ng-container [ngSwitch]="currentDemo">
-          <app-quick-start *ngSwitchCase="0"></app-quick-start>
-          <app-dashboard-demo *ngSwitchCase="1"></app-dashboard-demo>
-          <app-sales-dashboard *ngSwitchCase="2"></app-sales-dashboard>
-          <app-events-demo *ngSwitchCase="3"></app-events-demo>
-          <app-chart-editor-demo *ngSwitchCase="4"></app-chart-editor-demo>
-          <app-custom-chart *ngSwitchCase="5"></app-custom-chart>
-        </ng-container>
+        @switch (currentDemo) {
+          @case (0) {
+            <app-quick-start></app-quick-start>
+          }
+          @case (1) {
+            <app-dashboard-demo></app-dashboard-demo>
+          }
+          @case (2) {
+            <app-sales-dashboard></app-sales-dashboard>
+          }
+          @case (3) {
+            <app-events-demo></app-events-demo>
+          }
+          @case (4) {
+            <app-chart-editor-demo></app-chart-editor-demo>
+          }
+          @case (5) {
+            <app-custom-chart></app-custom-chart>
+          }
+        }
       </main>
 
       <router-outlet></router-outlet>

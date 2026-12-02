@@ -124,7 +124,7 @@ import { ControlWrapperComponent, DashboardComponent, GoogleChartComponent } fro
   imports: [DashboardComponent, ControlWrapperComponent, GoogleChartComponent],
   template: `
     <dashboard [data]="dashboardData" [columns]="dashboardColumns">
-      <control-wrapper [for]="myChart" type="CategoryFilter"></control-wrapper>
+      <control-wrapper [for]="myChart" type="CategoryFilter" [options]="{ filterColumnIndex: 0 }"></control-wrapper>
       <google-chart #myChart type="ColumnChart"></google-chart>
     </dashboard>
   `

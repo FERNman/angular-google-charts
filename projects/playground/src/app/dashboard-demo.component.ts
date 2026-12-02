@@ -7,7 +7,7 @@ import { ControlWrapperComponent, DashboardComponent, GoogleChartComponent } fro
   template: `
     <h2>Interactive Dashboard Demo</h2>
     <dashboard [columns]="dashboardColumns" [data]="dashboardData">
-      <control-wrapper [for]="myChart" type="CategoryFilter"></control-wrapper>
+      <control-wrapper [for]="myChart" type="CategoryFilter" [options]="{ filterColumnIndex: 0 }"></control-wrapper>
       <google-chart #myChart type="ColumnChart" [data]="dashboardData"></google-chart>
     </dashboard>
   `,

@@ -1,14 +1,14 @@
 # Angular Google Charts
 
-![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/FERNman/angular-google-charts/test-and-build.yml) ![npm](https://img.shields.io/npm/dm/angular-google-charts) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT) [![styled with prettier](https://img.shields.io/badge/styled_with-prettier-ff69b4.svg?style=flat-square)](https://github.com/prettier/prettier)
+![npm](https://img.shields.io/npm/dm/angular-google-charts) ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/FERNman/angular-google-charts/build-and-deploy.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT) [![styled with prettier](https://img.shields.io/badge/styled_with-prettier-ff69b4.svg?style=flat-square)](https://github.com/prettier/prettier)
 
-> A wrapper for the [Google Charts library](https://developers.google.com/chart/) written in Angular.
+The most popular wrapper of the [Google Charts library](https://developers.google.com/chart/) for Angular.
 
 ### Overview
 
-- ✅ **Angular 21-22 Compatible**: Full support for Angular versions 21 and 22
-- 🚀 **Standalone-First**: Tree-shake what you don't use
-- 💛 **Composable**: Simple charts all the way to complicated dashboards
+- **Composable**: Declarative components enable creating simple charts all the way to complex dashboards easily 💛
+- **Standalone-First & signals**: Modern Angular with fine-grained reactivity and tree shaking 🚀
+- **Compatible with SSR**: Plug into any app without issues ✅
 
 ### Package Version Compatibility
 
@@ -18,13 +18,12 @@ We always aim to support the current Angular LTS versions.
 | ------------------ | --------------- | ----------------- | --------------------- |
 | >= 21.0.0 < 23.0.0 | 21.x            | ✅ Active Support | ✅ Available          |
 | >= 16.0.0 < 21.0.0 | 16.1.x          | ❌ Not Maintained | ✅ Available (16.1.x) |
-| >= 12.0.0 < 16.0.0 | 12.0.x          | ❌ Not Maintained | ❌ Not Available      |
 
 Upgrading from 16.x? See [what changed in 21.x](#upgrading-from-16x).
 
 ---
 
-## Quick Start (Standalone Components) 🚀
+## Quick Start 🚀
 
 ### Installation
 
@@ -32,7 +31,7 @@ Upgrading from 16.x? See [what changed in 21.x](#upgrading-from-16x).
 npm install angular-google-charts
 ```
 
-### Setup (Angular 21+)
+### Setup
 
 Import the components you need and use them in your templates. No providers are required:
 
@@ -92,12 +91,12 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
-## Available Standalone Components
+## Available Components
 
-All components are standalone:
+The core library is made up of the following components:
 
-- **`GoogleChartComponent`** - Main chart component
-- **`ChartWrapperComponent`** - 1:1 wrapper for Google's ChartWrapper
+- **`GoogleChartComponent`** - Main chart component (usually you start here)
+- **`ChartWrapperComponent`** - 1:1 wrapper for Google's ChartWrapper (if you need "raw" library access)
 - **`DashboardComponent`** - Dashboard container with controls
 - **`ControlWrapperComponent`** - Interactive chart controls
 - **`ChartEditorComponent`** - Chart editing interface
@@ -289,6 +288,16 @@ export class EditableChart {
 
 ## Advanced Usage
 
+### Global Configuration
+
+```typescript
+provideGoogleCharts({
+  version: '49', // Google Charts version
+  mapsApiKey: 'API_KEY', // For GeoChart and Maps
+  safeMode: true // Enable safe mode (Charts 47+)
+});
+```
+
 ### Using ScriptLoaderService
 
 For custom implementations:
@@ -314,6 +323,32 @@ export class CustomChart implements OnInit {
     });
   }
 }
+```
+
+or with a dynamically loaded configuration (example):
+
+```typescript
+// service
+@Injectable({ providedIn: 'root' })
+export class ConfigService {
+  private configSubject = new ReplaySubject<GoogleChartsConfig>(1);
+  config$ = this.configSubject.asObservable();
+
+  updateConfig(config: GoogleChartsConfig) {
+    this.configSubject.next(config);
+  }
+}
+
+// main.ts
+bootstrapApplication(AppComponent, {
+  providers: [
+    {
+      provide: GOOGLE_CHARTS_LAZY_CONFIG,
+      useFactory: (service: ConfigService) => service.config$,
+      deps: [ConfigService]
+    }
+  ]
+});
 ```
 
 ### Custom Chart Components
@@ -359,31 +394,20 @@ export class SalesChart {
 }
 ```
 
-### Server-Side Rendering
-
-The components are safe to use with server-side rendering. On the server, they render empty host elements and don't load the Google Charts script. `loadChartPackages()` completes without emitting there. The charts are drawn in the browser once the app has loaded or hydrated.
-
 ## Performance Optimization
 
 ### Preloading Scripts
 
-For faster initial chart rendering, add to your `index.html`:
+If you know you'll show a chart on the first page, preload Google Charts in your `index.html`:
 
 ```html
 <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js" async></script>
 <script type="text/javascript" src="https://www.gstatic.com/charts/49/loader.js" async></script>
 ```
 
-### Dynamic Imports
+### Server-Side Rendering
 
-Load charts only when needed:
-
-```typescript
-async loadChart() {
-  const { GoogleChartComponent } = await import('angular-google-charts');
-  // Use the component dynamically
-}
-```
+The components are safe to use with server-side rendering. On the server, they render empty host elements and don't load the Google Charts script. `loadChartPackages()` completes without emitting there. The charts are drawn in the browser once the app has loaded or hydrated.
 
 ## Upgrading from 16.x
 
@@ -396,86 +420,29 @@ async loadChart() {
 
 ## Migration from NgModules
 
-Still using NgModules? No problem! Your existing code continues to work:
-
-```typescript
-// This still works!
-@NgModule({
-  imports: [GoogleChartsModule.forRoot()]
-})
-export class AppModule {}
-```
-
 To migrate to standalone components:
 
-1. **Replace imports:**
-
-   ```typescript
-   // Before
-   import { GoogleChartsModule } from 'angular-google-charts';
-
-   // After
-   import { GoogleChartComponent } from 'angular-google-charts';
-   ```
-
-2. **Update bootstrap:**
-
-   ```typescript
-   // Before
-   platformBrowserDynamic().bootstrapModule(AppModule);
-
-   // After
-   bootstrapApplication(AppComponent);
-   ```
-
-3. **Update components:**
-   ```typescript
-   @Component({
-     standalone: true,
-     imports: [GoogleChartComponent], // Add specific imports
-     // ... rest of component
-   })
-   ```
-
-## Configuration Options
-
-### Global Configuration
+**1. Replace imports:**
 
 ```typescript
-provideGoogleCharts({
-  version: '49', // Google Charts version
-  mapsApiKey: 'API_KEY', // For GeoChart and Maps
-  safeMode: true // Enable safe mode (Charts 47+)
-});
+// Before
+import { GoogleChartsModule } from 'angular-google-charts';
+
+// After
+import { GoogleChartComponent } from 'angular-google-charts';
 ```
 
-### Lazy Configuration
-
-For dynamic configuration:
+**2. Update components:**
 
 ```typescript
-// service
-@Injectable({ providedIn: 'root' })
-export class ConfigService {
-  private configSubject = new ReplaySubject<GoogleChartsConfig>(1);
-  config$ = this.configSubject.asObservable();
-
-  updateConfig(config: GoogleChartsConfig) {
-    this.configSubject.next(config);
-  }
-}
-
-// main.ts
-bootstrapApplication(AppComponent, {
-  providers: [
-    {
-      provide: GOOGLE_CHARTS_LAZY_CONFIG,
-      useFactory: (service: ConfigService) => service.config$,
-      deps: [ConfigService]
-    }
-  ]
-});
+@Component({
+  standalone: true,
+  imports: [GoogleChartComponent], // Add specific imports
+  // ... rest of component
+})
 ```
+
+Done!
 
 ---
 
@@ -584,16 +551,6 @@ This project is provided under the [MIT license](https://github.com/FERNman/angu
 ## Contributing
 
 We welcome contributions!
-
-### Running Tests
-
-The tests run with Vitest in headless Chromium. Install the browser once with `npx playwright install chromium`, then:
-
-```bash
-npm test                                   # run all tests
-npx ng test --watch=false                  # run once, without watch mode
-npx ng test --browsers chromium            # show the browser window, e.g. for debugging
-```
 
 ## Support
 

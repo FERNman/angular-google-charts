@@ -13,7 +13,7 @@ Pull requests are squash-merged. The squash commit uses the **PR title as its su
 
 Releases are managed by [release-please](https://github.com/googleapis/release-please). On every push to `master`, it opens or updates a release PR (`chore: release x.y.z`) with the next version and CHANGELOG, derived from the squash commits: `fix` is a patch, `feat` a minor and a breaking change a major release. `feat` and `fix` titles become CHANGELOG entries, and `BREAKING CHANGE` lines the breaking changes section.
 
-Merging the release PR creates the tag and GitHub release and stages the package on npm. A maintainer then publishes it with `npm stage approve` (2FA). Release PRs are opened with the workflow's `GITHUB_TOKEN`, so CI doesn't run on them; maintainers merge them with their ruleset bypass.
+Merging the release PR creates the tag and GitHub release and stages the package on npm. A maintainer then publishes it with `npm stage approve` (2FA). Release PRs are opened with the workflow's `GITHUB_TOKEN`, so CI doesn't start on them by itself: a maintainer approves the workflow run on the PR, and merges it once the checks pass.
 
 ### Versioning
 

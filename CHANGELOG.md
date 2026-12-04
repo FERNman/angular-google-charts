@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [21.0.0](https://github.com/FERNman/angular-google-charts/compare/v16.1.1...v21.0.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* inputs are signals, so reading one in code needs a call, e.g. `chart.data()`. Outputs are `OutputEmitterRef`s; use `outputToObservable()` for RxJS operators. `mouseover` and `mouseleave` on `<google-chart>` are renamed to `chartMouseOver` and `chartMouseLeave`. `type` is now a required input on `<google-chart>` and `<control-wrapper>`, and `for` on `<control-wrapper>`.
+* requires Angular 21 or newer. Use 16.x for Angular 16-20.
+
+### Features
+
+* add view input for charts inside dashboards ([#390](https://github.com/FERNman/angular-google-charts/issues/390)) ([b9f9a8e](https://github.com/FERNman/angular-google-charts/commit/b9f9a8e4641e418de58268686d06a27b618bb0bd))
+* make all components standalone ([#405](https://github.com/FERNman/angular-google-charts/issues/405)) ([0c3bf41](https://github.com/FERNman/angular-google-charts/commit/0c3bf41f7f576c9330e36f910d98f4db71559804))
+* make provideGoogleCharts optional ([#400](https://github.com/FERNman/angular-google-charts/issues/400)) ([3d7a26c](https://github.com/FERNman/angular-google-charts/commit/3d7a26c2040f5b11fd873de5508ea9c3ee859bb7))
+* migrate inputs, outputs and queries to signals ([#411](https://github.com/FERNman/angular-google-charts/issues/411)) ([0efa97b](https://github.com/FERNman/angular-google-charts/commit/0efa97b6e1ab8d34837e3f684704c55df584eda7))
+* redraw on container resize when dynamicResize is enabled ([#404](https://github.com/FERNman/angular-google-charts/issues/404)) ([e381b50](https://github.com/FERNman/angular-google-charts/commit/e381b50cad1fc6ecbbcb24e47d6cf0475b005e46))
+* support Angular 21 and 22 ([#406](https://github.com/FERNman/angular-google-charts/issues/406)) ([d4bd9d8](https://github.com/FERNman/angular-google-charts/commit/d4bd9d8a8f340c4474d8ad2a70ef1299f900bb37))
+
+
+### Bug Fixes
+
+* accept string literals for chart and control types ([#392](https://github.com/FERNman/angular-google-charts/issues/392)) ([7815d3b](https://github.com/FERNman/angular-google-charts/commit/7815d3b466b9e6f7305d863b26320211692b6128))
+* clean up listeners and charts on destroy ([#401](https://github.com/FERNman/angular-google-charts/issues/401)) ([9d89fdf](https://github.com/FERNman/angular-google-charts/commit/9d89fdf0a2ca7611d6d7abe57357a3a84d585ffa))
+* load charts when the loader script is already on the page ([#399](https://github.com/FERNman/angular-google-charts/issues/399)) ([5249c28](https://github.com/FERNman/angular-google-charts/commit/5249c28bc96b909e508bb22169d25b6875e028a8))
+* skip loading google charts during server-side rendering ([#402](https://github.com/FERNman/angular-google-charts/issues/402)) ([fce501d](https://github.com/FERNman/angular-google-charts/commit/fce501dfe4adef7791bf2777ccfc360ec96d8e52))
+
+
+### Continuous Integration
+
+* release with release-please ([#414](https://github.com/FERNman/angular-google-charts/issues/414)) ([a9ded6b](https://github.com/FERNman/angular-google-charts/commit/a9ded6be74a7a7972fec03c06e3c3dfe771df903))
+
 ### [16.1.1](https://github.com/FERNman/angular-google-charts/compare/v16.1.0...v16.1.1) (2026-12-01)
 
 ### Bug Fixes

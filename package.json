@@ -1,7 +1,7 @@
 {
   "name": "angular-google-charts",
   "description": "A wrapper for the Google Charts library written in Angular",
-  "version": "0.0.0",
+  "version": "21.0.0",
   "private": false,
   "scripts": {
     "ng": "ng",

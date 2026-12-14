@@ -32,7 +32,7 @@
   "devDependencies": {
     "@angular-eslint/builder": "21.4.0",
     "@angular-eslint/schematics": "21.4.0",
-    "@angular/build": "^21.2.31",
+    "@angular/build": "^22.3.1",
     "@angular/cli": "^21.2.31",
     "@angular/compiler-cli": "^21.2.26",
     "@angular/language-service": "^21.2.26",
